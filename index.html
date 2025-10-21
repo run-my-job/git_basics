@@ -1,0 +1,5470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.25">
+<meta name="author" content="Harsh Kapadia">
+<link rel="icon" type="image/x-icon" href="./static/img/favicon.ico">
+<title>git_basics</title>
+<style>
+/*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Uncomment the following line when using as a custom stylesheet */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"; */
+html{font-family:sans-serif;-webkit-text-size-adjust:100%}
+a{background:none}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+b,strong{font-weight:bold}
+abbr{font-size:.9em}
+abbr[title]{cursor:help;border-bottom:1px dotted #dddddf;text-decoration:none}
+dfn{font-style:italic}
+hr{height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+audio,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type=checkbox],input[type=radio]{padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,::before,::after{box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;line-height:1;position:relative;cursor:auto;-moz-tab-size:4;-o-tab-size:4;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:0}
+p{line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:1px solid #dedede;word-wrap:normal}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt{background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
+pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
+pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
+pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin:0 auto;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:hsla(0,0%,100%,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+details{margin-left:1.25rem}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
+details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
+details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class=paragraph]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
+.sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
+.literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
+.literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
+.listingblock>.content{position:relative}
+.listingblock pre>code{display:block}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.prettyprint{background:#f7f7f8}
+pre.prettyprint .linenums{line-height:1.45;margin-left:2em}
+pre.prettyprint li{background:none;list-style-type:inherit;padding-left:0}
+pre.prettyprint li code[data-lang]::before{opacity:1}
+pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
+table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
+table.linenotable td.code{padding-left:.75em}
+table.linenotable td.linenos,pre.pygments .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+pre.pygments span.linenos{display:inline-block;margin-right:.75em}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans-serif;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt>blockquote,.quoteblock .quoteblock{padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;font-size:.85rem;text-align:left;margin-right:0}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
+td.tableblock>.content>:last-child{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
+table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
+table.frame-sides{border-width:0 1px}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
+table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{background:#f8f8f7}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
+ul.checklist>li>p:first-child{margin-left:-1em}
+ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist>li>p:first-child>input[type=checkbox]:first-child{margin-right:.25em}
+ul.inline{display:flex;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:4px solid #fff;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background:#00fafa}
+.black{color:#000}
+.black-background{background:#000}
+.blue{color:#0000bf}
+.blue-background{background:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background:#fa00fa}
+.gray{color:#606060}
+.gray-background{background:#7d7d7d}
+.green{color:#006000}
+.green-background{background:#007d00}
+.lime{color:#00bf00}
+.lime-background{background:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background:#7d0000}
+.navy{color:#000060}
+.navy-background{background:#00007d}
+.olive{color:#606000}
+.olive-background{background:#7d7d00}
+.purple{color:#600060}
+.purple-background{background:#7d007d}
+.red{color:#bf0000}
+.red-background{background:#fa0000}
+.silver{color:#909090}
+.silver-background{background:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]{border-bottom:1px dotted}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#header,#content,#footnotes,#footer{max-width:none}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+<link rel="stylesheet" href="./static/highlight/styles/github-light-dark.min.css">
+<meta
+	name="keywords"
+	content="git, github, git_basics, basics of git, basics of github"
+/>
+<meta
+	name="description"
+	content="The basics of Git and GitHub-like services."
+/>
+<meta name="theme-color" content="#000000" />
+<meta property="og:site_name" content="git_basics" />
+<meta property="og:title" content="git_basics" />
+<meta property="og:type" content="website" />
+<meta
+	property="og:description"
+	content="The basics of Git and GitHub-like services."
+/>
+<meta property="og:url" content="https://harshkapadia2.github.io/git_basics" />
+<meta
+	property="og:image"
+	content="https://harshkapadia2.github.io/git_basics/static/img/og-image.png"
+/>
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="600" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta
+	property="twitter:image"
+	content="https://harshkapadia2.github.io/git_basics/static/img/og-image.png"
+/>
+
+<script defer src="static/js/main.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Montserrat&display=swap"
+	rel="stylesheet"
+/>
+
+<link rel="stylesheet" href="static/css/style.css" />
+
+<link rel="apple-touch-icon" href="static/img/icon-192x192.png" />
+
+<link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>git_basics</h1>
+<div class="details">
+<span id="author" class="author">Harsh Kapadia</span><br>
+<span id="revnumber">version 3</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_abstract">Abstract</a></li>
+<li><a href="#_preface">Preface</a></li>
+<li><a href="#_general_1">General #1</a>
+<ul class="sectlevel2">
+<li><a href="#_version_controlling_systems_vcs">Version Controlling Systems (VCS)</a></li>
+<li><a href="#_types_of_version_control_systems_vcs">Types of Version Control Systems (VCS)</a></li>
+<li><a href="#_git">Git</a></li>
+<li><a href="#_git_bash">Git-Bash</a></li>
+<li><a href="#_repositories_its_types">Repositories &amp; its types</a></li>
+</ul>
+</li>
+<li><a href="#_commands">Commands</a>
+<ul class="sectlevel2">
+<li><a href="#_git_2">git</a></li>
+<li><a href="#_git_help">git help</a></li>
+<li><a href="#_git_config">git config</a></li>
+<li><a href="#_git_init">git init</a></li>
+<li><a href="#_git_add">git add</a></li>
+<li><a href="#_git_status">git status</a></li>
+<li><a href="#_git_commit">git commit</a></li>
+<li><a href="#_git_log">git log</a></li>
+<li><a href="#_git_rm">git rm</a></li>
+<li><a href="#_git_pull">git pull</a></li>
+<li><a href="#_git_fetch">git fetch</a></li>
+<li><a href="#_git_clone">git clone</a></li>
+<li><a href="#_git_merge">git merge</a></li>
+<li><a href="#_git_branch">git branch</a></li>
+<li><a href="#_git_checkout">git checkout</a></li>
+<li><a href="#_git_remote">git remote</a></li>
+<li><a href="#_git_push">git push</a></li>
+<li><a href="#_git_show">git show</a></li>
+<li><a href="#_git_stash">git stash</a></li>
+<li><a href="#_git_reset">git reset</a></li>
+<li><a href="#_git_revert">git revert</a></li>
+<li><a href="#_git_rebase">git rebase</a></li>
+<li><a href="#_git_bisect">git bisect</a></li>
+<li><a href="#_git_diff">git diff</a></li>
+<li><a href="#_git_switch">git switch</a></li>
+<li><a href="#_git_restore">git restore</a></li>
+</ul>
+</li>
+<li><a href="#_general_2">General #2</a>
+<ul class="sectlevel2">
+<li><a href="#_merge_conflicts">Merge Conflicts</a></li>
+<li><a href="#_sync_a_fork_with_its_original_repo">Sync a Fork with its Original Repo</a></li>
+<li><a href="#_checkout_a_remote_branch">Checkout a Remote Branch</a></li>
+</ul>
+</li>
+<li><a href="#_correcting_common_mistakes">Correcting Common Mistakes</a>
+<ul class="sectlevel2">
+<li><a href="#_unstage_files_stagedadded_by_mistake">Unstage Files Staged/Added by Mistake</a></li>
+</ul>
+</li>
+<li><a href="#_git_internals">Git Internals</a>
+<ul class="sectlevel2">
+<li><a href="#_the_git_directory">The <code>.git</code> Directory</a></li>
+<li><a href="#_git_objects">Git Objects</a></li>
+<li><a href="#_git_deep">Git Deep</a></li>
+</ul>
+</li>
+<li><a href="#_github">GitHub</a>
+<ul class="sectlevel2">
+<li><a href="#_what_is_github">What is GitHub?</a></li>
+<li><a href="#_github_repositories">GitHub Repositories</a></li>
+</ul>
+</li>
+<li><a href="#_contributor_friendly_repository">Contributor Friendly Repository</a>
+<ul class="sectlevel2">
+<li><a href="#_readme_md">README.md</a></li>
+<li><a href="#_contributing_md">CONTRIBUTING.md</a></li>
+<li><a href="#_license">License</a></li>
+<li><a href="#_code_of_conduct">Code of Conduct</a></li>
+<li><a href="#_issues">Issues</a></li>
+</ul>
+</li>
+<li><a href="#_terms">Terms</a>
+<ul class="sectlevel2">
+<li><a href="#_repository">Repository</a></li>
+<li><a href="#_untracked_files">Untracked Files</a></li>
+<li><a href="#_added_files">Added Files</a></li>
+<li><a href="#_modified_files">Modified Files</a></li>
+<li><a href="#_gitignore_file">.gitignore file</a></li>
+<li><a href="#_staging_staging_areaindex">Staging (staging area/index)</a></li>
+<li><a href="#_working_tree">Working Tree</a></li>
+<li><a href="#_sha1">SHA1</a></li>
+<li><a href="#_aliases">Aliases</a></li>
+<li><a href="#_head">HEAD</a></li>
+<li><a href="#_branches">Branches</a></li>
+<li><a href="#_collaborators">Collaborators</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+</ul>
+</li>
+<li><a href="#_misc">Misc</a>
+<ul class="sectlevel2">
+<li><a href="#_open_source_programs">Open Source Programs</a></li>
+<li><a href="#_resources">Resources</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_abstract"><a class="anchor" href="#_abstract"></a>Abstract</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A website for the basics of Git and GitHub-like services.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_preface"><a class="anchor" href="#_preface"></a>Preface</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The open source community is inclusive and friendly. Contributing to it is always exciting if done in the spirit of improving the community and enjoying oneself.</p>
+</div>
+<div class="paragraph">
+<p>Knowing the basics of Git and GitHub is the only prerequisite to start contributing and learning them sometimes feels like a daunting task. The aim of this guide is to help anyone get started with open source and keep helping them along their journey.</p>
+</div>
+<div class="paragraph">
+<p><strong>This project is open source</strong> and the repository can be found at <a href="https://github.com/HarshKapadia2/git_basics" target="_blank" rel="noopener">github.com/HarshKapadia2/git_basics</a>. Contributions to keep it updated and error-free are appreciated and issues and pull requests are most welcome!</p>
+</div>
+<div class="paragraph">
+<p>For further questions, please feel free to contact the author, <a href="https://harshkapadia.me" target="_blank" rel="noopener">Harsh Kapadia</a>, via <a href="https://ourtech.community" target="_blank" rel="noopener">OTC</a>, <a href="https://twitter.com/harshgkapadia" target="_blank" rel="noopener">Twitter</a>, <a href="https://www.linkedin.com/in/harshgkapadia" target="_blank" rel="noopener">LinkedIn</a> or e-mail (<a href="mailto:contact@harshkapadia.me" target="_blank" rel="noopener">contact@harshkapadia.me</a>).</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/important.png" alt="Important">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Git and GitHub sessions by the author:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://talks.harshkapadia.me/git_basics" target="_blank" rel="noopener">Git Basics - The basics of Git and GitHub!</a></p>
+</li>
+<li>
+<p><a href="https://talks.harshkapadia.me/git_internals" target="_blank" rel="noopener">Git Internals - How Does Git Work!?</a></p>
+</li>
+<li>
+<p><a href="https://talks.harshkapadia.me/otc_open_source_hacktoberfest_2020" target="_blank" rel="noopener">Hacktoberfest, Open Source and Pull Requests</a></p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+One might want to familiarize themselves with some <a href="#_terms">terms</a> before starting, although they will be linked at places where they are required as well.
+</td>
+</tr>
+</table>
+</div>
+<div id="_main_vs_master_1" class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>'main' vs 'master' #1:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>This only applies to GitHub <a href="#_repositories">repositories</a>.</p>
+</li>
+<li>
+<p>GitHub is gradually renaming the <a href="#_default_branch">default branch</a> of repositories from 'master' to 'main'.</p>
+</li>
+<li>
+<p>The name of the default branch for new repositories on GitHub is now 'main'.</p>
+</li>
+<li>
+<p>Existing repositories on GitHub are not impacted by this change, but they can now rename their branches if they wish to.</p>
+</li>
+<li>
+<p>For more details, please check the <a href="https://github.com/github/renaming" target="_blank" rel="noopener">renaming repo</a> by GitHub.</p>
+</li>
+<li>
+<p><a href="#_change_default_branch_name">Changing the default branch of the local Git client</a> is also possible.</p>
+</li>
+<li>
+<p><a href="#_main_vs_master_2">'main' vs 'master' #2</a></p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_general_1"><a class="anchor" href="#_general_1"></a>General #1</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_version_controlling_systems_vcs"><a class="anchor" href="#_version_controlling_systems_vcs"></a>Version Controlling Systems (VCS)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>In computer software engineering, revision control is any kind of practice that tracks and provides control over changes to source code.</p>
+</li>
+<li>
+<p>As teams design, develop and deploy software, it is common for multiple versions of the same software to be deployed in different sites and for the software&#8217;s developers to be working simultaneously on updates.</p>
+</li>
+<li>
+<p>Bugs or features of the software are often only present in certain versions (because of the fixing of some problems and the introduction of others as the program develops). Therefore, for the purposes of locating and fixing bugs, it is vitally important to be able to retrieve and run different versions of the software to determine in which version(s) the problem occurs.</p>
+</li>
+<li>
+<p>It may also be necessary to develop two versions of the software concurrently: for instance, where one version has bugs fixed, but no new features (branch), while the other version is where new features are worked on (trunk).</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_types_of_version_control_systems_vcs"><a class="anchor" href="#_types_of_version_control_systems_vcs"></a>Types of Version Control Systems (VCS)</h3>
+<div class="sect3">
+<h4 id="_local_vcs_lvcs"><a class="anchor" href="#_local_vcs_lvcs"></a>Local VCS (LVCS)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Local version control system maintains track of files within the local system. This approach is very common and simple. This type is also error prone which means the chances of accidentally writing to the wrong file is higher.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/lvcs.jpg" alt="LVCS" width="600" height="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_centralized_vcs_cvcs"><a class="anchor" href="#_centralized_vcs_cvcs"></a>Centralized VCS (CVCS)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>In this approach, all the changes in the files are tracked under the centralized server. The centralized server includes all the information of versioned files, and list of clients that check out files from that central place.</p>
+</li>
+<li>
+<p>Eg: Tortoise SVN</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/cvcs.png" alt="CVCS" width="600" height="600">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_distributed_vcs_dvcs"><a class="anchor" href="#_distributed_vcs_dvcs"></a>Distributed VCS (DVCS)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Distributed version control systems come into picture to overcome the drawback of centralized version control system.</p>
+</li>
+<li>
+<p>Clients completely clone the repository including its full history. If any server dies, any of the client repositories can be copied on to the server which help restore the server. Every clone is considered as a full backup of all the data.</p>
+</li>
+<li>
+<p>Eg: Git</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/dvcs.png" alt="DVCS" width="600" height="600">
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git"><a class="anchor" href="#_git"></a>Git</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Git is a free and open source distributed version control system (DVCS) and has an emphasis on speed and performance.</p>
+</li>
+<li>
+<p>It is supported by all operating systems.</p>
+</li>
+<li>
+<p>Git is open source software distributed under the terms of the GNU (General Public License).</p>
+</li>
+<li>
+<p><a href="https://git-scm.com/" target="_blank" rel="noopener">Official website</a></p>
+</li>
+</ul>
+</div>
+<div class="quoteblock">
+<blockquote>
+git --distributed-is-the-new-centralized
+</blockquote>
+<div class="attribution">
+&#8212; git-scm<br>
+<cite>https://git-scm.com/</cite>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_bash"><a class="anchor" href="#_git_bash"></a>Git-Bash</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It is a shell, ie, a CLI to use git.</p>
+</li>
+<li>
+<p>Once Git is installed, it can be used with Command Prompt, Powershell, Terminal, Zsh, etc as well. It is not mandatory to use Git Bash.</p>
+</li>
+<li>
+<p>The official website to download Git-Bash is <a href="https://git-scm.com/" class="bare external" target="_blank" rel="noopener">https://git-scm.com/</a>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_repositories_its_types"><a class="anchor" href="#_repositories_its_types"></a>Repositories &amp; its types</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repository">What is a repository (repo)?</a></p>
+</li>
+<li>
+<p>Types of repos</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Local repo</p>
+</li>
+<li>
+<p>Remote repo</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Public repo</p>
+</li>
+<li>
+<p>Private repo</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Local repo</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Local repository is the repo on the local machine (eg: laptop).</p>
+</li>
+<li>
+<p>The local repository has exactly the same features and functionality as any other Git repository.</p>
+</li>
+<li>
+<p>So a Git repo on a local machine (eg: your laptop) is the same as a git repo on GitHub (granted GitHub adds additional features, but at its core they&#8217;re both Git repos) which is the same as your coworker&#8217;s local repo.</p>
+</li>
+<li>
+<p>The local repo is everything in your '.git' directory. Mainly what is seen in the local repo are all of the user&#8217;s checkpoints or commits. It is the area that saves everything (so don’t delete it).</p>
+</li>
+<li>
+<p><code>touch</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>To create a file in the directory to which the bash is pointing.</p>
+</li>
+<li>
+<p><code>touch &lt;file_name.ext&gt;</code></p>
+</li>
+<li>
+<p>Eg: <code>touch create_this_file.txt</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+A local repo does not need to have a remote repo.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Remote repo</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Remote repository is the repo on the server.</p>
+</li>
+<li>
+<p>So while most people treat a particular repo as the central repo (the one on <a href="#_what_is_github">GitHub</a>), that&#8217;s a process choice, not a Git requirement.</p>
+</li>
+<li>
+<p>A remote repo and local repo connection is handled using the <a href="#_git_remote"><code>git remote</code></a> command.</p>
+</li>
+<li>
+<p>It can be of two types</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Local repo</p>
+</li>
+<li>
+<p>Remote repo</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For more information on remote repos, refer to <a href="#_github_repositories">Repository (repo)</a> section.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+<li>
+<p><a href="#_what_is_github">GitHub</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_commands"><a class="anchor" href="#_commands"></a>Commands</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_git_2"><a class="anchor" href="#_git_2"></a>git</h3>
+<div class="sect3">
+<h4 id="_command"><a class="anchor" href="#_command"></a>Command</h4>
+<div class="paragraph">
+<p><code>git &lt;flags&gt; &lt;options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description"><a class="anchor" href="#_description"></a>Description</h4>
+<div class="paragraph">
+<p>Git is a fast, scalable, distributed revision control system with an unusually rich command set that provides both high-level operations and full access to internals.</p>
+</div>
+<div class="quoteblock">
+<blockquote>
+git - the stupid content tracker
+</blockquote>
+<div class="attribution">
+&#8212; git-scm<br>
+<cite>https://git-scm.com/docs/git</cite>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags"><a class="anchor" href="#_optionsflags"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_version"><a class="anchor" href="#_version"></a>--version</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Prints the Git suite version that the git program came from.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_help"><a class="anchor" href="#_help"></a>--help</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Prints the synopsis and a list of the most commonly used commands.</p>
+</li>
+<li>
+<p>If the flag <code>--all</code> or `-a`is given then all available commands are printed.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_help"><a class="anchor" href="#_git_help"></a>git help</h3>
+<div class="sect3">
+<h4 id="_command_2"><a class="anchor" href="#_command_2"></a>Command</h4>
+<div class="paragraph">
+<p><code>git help &lt;options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_2"><a class="anchor" href="#_description_2"></a>Description</h4>
+<div class="paragraph">
+<p>Give information about Git or a certain Git command (from the man pages in the Git package itself).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_2"><a class="anchor" href="#_optionsflags_2"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option"><a class="anchor" href="#_no_option"></a>No option</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Synopsis of the git command and a list of the most commonly used Git commands are printed on the standard output.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_command_name_or_concept"><a class="anchor" href="#_command_name_or_concept"></a>&lt;command_name&gt; or &lt;concept&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Any Git command name (eg: commit, add, etc&#8230;&#8203;) can be entered.</p>
+</li>
+<li>
+<p>A man (manual) page which is included in the Git package will be opened in the browser.</p>
+</li>
+<li>
+<p>Eg: <code>git help add</code></p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_config"><a class="anchor" href="#_git_config"></a>git config</h3>
+<div class="sect3">
+<h4 id="_command_3"><a class="anchor" href="#_command_3"></a>Command</h4>
+<div class="paragraph">
+<p><code>git config &lt;flags&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_3"><a class="anchor" href="#_description_3"></a>Description</h4>
+<div class="paragraph">
+<p>Get and set repository or global options.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_3"><a class="anchor" href="#_optionsflags_3"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_global"><a class="anchor" href="#_global"></a>--global</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Modify Git&#8217;s global (system-wide) configuration. These settings affect all Git repositories on a system.</p>
+</li>
+<li>
+<p>Set user&#8217;s name: <code>git config --global user.name "&lt;name&gt;"</code></p>
+</li>
+<li>
+<p>Set user&#8217;s e-mail: <code>git config --global user.email "&lt;e-mail_id&gt;"</code></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>It is mandatory to fill in these two details.</p>
+</li>
+<li>
+<p>Please enter the e-mail ID registered with the concerned GitHub/GitLab/BitBucket account and the full name.</p>
+</li>
+<li>
+<p>This is the name and e-mail ID that will be associated with each commit.</p>
+</li>
+<li>
+<p>The global name and e-mail need to be set just once, ie, when Git is used for the first time ever on a computer (but can be modified if need be).</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="_change_default_branch_name" class="ulist">
+<ul>
+<li>
+<p>Change default branch name created on running <a href="#_git_init"><code>git init</code></a> command: <code>git config --global init.defaultBranch "&lt;branch_name&gt;"</code></p>
+</li>
+</ul>
+</div>
+<div id="_main_vs_master_2" class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>'main' vs 'master' #2:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_main_vs_master_1">'main' vs 'master' #1</a></p>
+</li>
+<li>
+<p>This only applies to GitHub repositories.</p>
+</li>
+<li>
+<p>New GitHub repositories have the name of their <a href="#_default_branch">default branch</a> as 'main' instead of 'master', while the local Git client still uses 'master' as the name of the default branch when <a href="#_git_init">initializing repositories</a>.</p>
+</li>
+<li>
+<p>This mismatch in the names of the default branches causes <a href="#_git_push">pushes</a> to new remote repositories to fail.</p>
+</li>
+<li>
+<p>To combat this change on GitHub, it would be advisable to change the name of the default branch of the local Git client to 'main' using the command <code>git config --global init.defaultBranch "main"</code>.</p>
+</li>
+<li>
+<p>NOTE: Cloned repositories will not be impacted unless the remote repository&#8217;s default branch is changed on GitHub after cloning (in which case GitHub will provide commands to rename the local branch on visiting the repository page on GitHub for the first time after the renaming).</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Change the default editor for committing, rebasing and other Git operations</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Command: <code>git config --global core.editor "&lt;editor_name&gt;"</code></p>
+</li>
+<li>
+<p>Some editor options</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Vim: <code>vim</code></p>
+</li>
+<li>
+<p>VS Code: <code>code --wait</code></p>
+</li>
+<li>
+<p>Sublime Text: <code>subl --wait</code> or <code>\"full/path/to/subl.exe\" -w</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="#_aliases">Aliases can also be set</a> using this flag.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_list"><a class="anchor" href="#_list"></a>--list</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Lists the configurations of Git.</p>
+</li>
+<li>
+<p>Eg: <code>git config --list</code></p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_init"><a class="anchor" href="#_git_init"></a>git init</h3>
+<div class="sect3">
+<h4 id="_command_4"><a class="anchor" href="#_command_4"></a>Command</h4>
+<div class="paragraph">
+<p><code>git init</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_2"><a class="anchor" href="#_prerequisites_2"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_4"><a class="anchor" href="#_description_4"></a>Description</h4>
+<div class="paragraph">
+<p>To initialize a local git repository in the location to which the bash is pointing. A hidden folder <code>.git</code> is created in the directory. None of the commands below will work if there is no local git repo initialized.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/caution.png" alt="Caution">
+</td>
+<td class="content">
+If the remote repository is/is going to be located on GitHub, please be aware of the <a href="#_main_vs_master_2"><code>main</code> vs <code>master</code> default branch issue</a> which might cause <a href="#_git_push"><code>git push</code></a> to fail.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_4"><a class="anchor" href="#_optionsflags_4"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option_2"><a class="anchor" href="#_no_option_2"></a>No option</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Initializes new repo in the current directory.</p>
+</li>
+<li>
+<p>Creates <code>./.git</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_new_folder_name"><a class="anchor" href="#_new_folder_name"></a>&lt;new_folder_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg: <code>git init &lt;new_folder_name&gt;</code></p>
+</li>
+<li>
+<p>Initializes a new repo in <code>./&lt;new_folder_name&gt;</code>.</p>
+</li>
+<li>
+<p>Creates <code>./&lt;new_folder_name&gt;/.git</code>.</p>
+</li>
+</ul>
+</div>
+<hr>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/git-local-remote.png" alt="Git local &amp; remote commands chart #1" width="600" height="600">
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_add"><a class="anchor" href="#_git_add"></a>git add</h3>
+<div class="sect3">
+<h4 id="_command_5"><a class="anchor" href="#_command_5"></a>Command</h4>
+<div class="paragraph">
+<p><code>git add &lt;flags&gt; &lt;file_name.ext&gt;</code> where `ext`stands for the extension of the file.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_3"><a class="anchor" href="#_prerequisites_3"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_untracked_files">Untracked files</a></p>
+</li>
+<li>
+<p><a href="#_added_files">Added files</a></p>
+</li>
+<li>
+<p><a href="#_modified_files">Modified files</a></p>
+</li>
+<li>
+<p><a href="#_gitignore_file">.gitignore file</a></p>
+</li>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging (staging area/index)</a></p>
+</li>
+<li>
+<p><a href="#_working_tree">Working tree</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_5"><a class="anchor" href="#_description_5"></a>Description</h4>
+<div class="paragraph">
+<p>To add files to the staging area (refer to picture above).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_5"><a class="anchor" href="#_optionsflags_5"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_file_name_ext"><a class="anchor" href="#_file_name_ext"></a>&lt;file_name.ext&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Adds a single file to the staging area.</p>
+</li>
+<li>
+<p>If file is located in a folder, use <code>directory_name/&lt;file_name.ext&gt;</code></p>
+</li>
+<li>
+<p>Multiple file names in one command are allowed with a whitespace in between them.</p>
+</li>
+<li>
+<p>Eg: <code>git add dir/dir1_file.txt</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_ext"><a class="anchor" href="#_ext"></a>*.ext</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>All files with '.ext' extension will be added to the staging area (except for the file names in the .gitignore file).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_period"><a class="anchor" href="#_period"></a>. (period)</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg: <code>git add .</code></p>
+</li>
+<li>
+<p>Recursive command to send all untracked and modified files to the staging area (except for the file names in the .gitignore file).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_p_or_patch"><a class="anchor" href="#_p_or_patch"></a>-p or --patch</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Enables choosing the staging of specific hunks (group of lines/chunks) of files instead of entire files.</p>
+</li>
+<li>
+<p>It presents the diff between the index (staging area) and the working tree file and asks what one wants to do with the change of each hunk.</p>
+</li>
+<li>
+<p>Using this flag makes Git display hunks one by one and bring up command options for every hunk to</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>y</code> (yes): Stage the hunk.</p>
+</li>
+<li>
+<p><code>n</code> (no): Not stage the hunk.</p>
+</li>
+<li>
+<p><code>q</code> (quit): Quit the process and not stage the current hunk or the <strong>remaining</strong> ones. (Hunks in order can be left undecided temporarily as seen in the options below.)</p>
+</li>
+<li>
+<p><code>a</code> (all): Stage the current hunk all the ones that follow.</p>
+</li>
+<li>
+<p><code>d</code> (delete): Not stage the current hunk all the ones that <strong>follow</strong>.</p>
+</li>
+<li>
+<p><code>g</code> (goto): Go to a particular hunk. (It will display a list with a hunk number to go to a particular hunk if there are more than 1 hunks.)</p>
+</li>
+<li>
+<p><code>/</code>: Search for a hunk matching the given regex.</p>
+</li>
+<li>
+<p><code>j</code>: Leave the current hunk undecided and see the next undecided hunk.</p>
+</li>
+<li>
+<p><code>J</code>: Leave the current hunk undecided and see the next hunk.</p>
+</li>
+<li>
+<p><code>k</code>: Leave the current hunk undecided and see the previous undecided hunk.</p>
+</li>
+<li>
+<p><code>K</code>: Leave the current hunk undecided and see the previous hunk.</p>
+</li>
+<li>
+<p><code>s</code> (split): Split the current hunk into smaller hunks.</p>
+</li>
+<li>
+<p><code>e</code> (edit): Manually edit the current hunk in an editor.</p>
+</li>
+<li>
+<p><code>?</code>: Print help.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Eg: <code>git add -p</code> or <code>git add -p &lt;file_name.ext&gt;</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_n"><a class="anchor" href="#_n"></a>-n .</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg: <code>git add -n .</code></p>
+</li>
+<li>
+<p>Shows files that will be added, but does not add them.</p>
+</li>
+<li>
+<p>Run other <code>git add</code> commands to actually add files to the staging area.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_u"><a class="anchor" href="#_u"></a>-u</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Stages modified and deleted files, without including new (untracked) files.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_rm">Remove staged (added) files (<code>git rm</code>)</a></p>
+</li>
+<li>
+<p><a href="#_unstage_files_stagedadded_by_mistake">Unstage Files Staged/Added by Mistake</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_status"><a class="anchor" href="#_git_status"></a>git status</h3>
+<div class="sect3">
+<h4 id="_commands_2"><a class="anchor" href="#_commands_2"></a>Commands</h4>
+<div class="paragraph">
+<p><code>git status</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_4"><a class="anchor" href="#_prerequisites_4"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_untracked_files">Untracked files</a></p>
+</li>
+<li>
+<p><a href="#_added_files">Added files</a></p>
+</li>
+<li>
+<p><a href="#_modified_files">Modified files</a></p>
+</li>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging (staging area/index)</a></p>
+</li>
+<li>
+<p><a href="#_working_tree">Working tree</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_6"><a class="anchor" href="#_description_6"></a>Description</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Run this command at any time to display the current status of the working directory.</p>
+</li>
+<li>
+<p>This command shows two things:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The files in your Working Tree (untracked and modified files)</p>
+</li>
+<li>
+<p>The files in your Staging Area (added files)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_6"><a class="anchor" href="#_optionsflags_6"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_s_or_short"><a class="anchor" href="#_s_or_short"></a>-s or --short</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Gives a summary of untracked and staged (added) files.</p>
+</li>
+<li>
+<p>Meanings of different symbols</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>??</code> implies an untracked file, ie, a file that has never been staged.</p>
+</li>
+<li>
+<p><code>A</code> implies a newly staged (added) file, ie, a file that is now staged, but has never been staged before.</p>
+</li>
+<li>
+<p><code>M (red)</code> implies unstaged modifications in a committed file.</p>
+</li>
+<li>
+<p><code>M (green)</code> implies staged modifications in a committed file (but the new modifications have not been committed yet).</p>
+</li>
+<li>
+<p><code>AM (green and red respectively)</code> implies new modifications in a newly staged uncommitted file.</p>
+</li>
+<li>
+<p><code>MM (green and red respectively)</code> implies new modifications in a committed file that has been staged with modifications, without committing the previous changes.</p>
+</li>
+<li>
+<p><code>D (red)</code> implies the renaming/moving/both (renaming and moving)/deletion of a staged file that has not been staged again.</p>
+</li>
+<li>
+<p><code>D (green)</code> implies the deletion of a staged file.</p>
+</li>
+<li>
+<p><code>R (green)</code> implies the renaming/moving/both of a staged file.</p>
+</li>
+<li>
+<p><code>AD (green and red respectively)</code> implies the renaming/moving/both (renaming and moving)/deletion of a newly staged uncommitted file that has not been staged again.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Once a file is renamed, moved or both renamed and moved, it is marked as deleted (red coloured <code>D</code>) by Git and a new untracked file (red coloured <code>??</code>) is shown in its place when <code>git status -s</code> is run. Once the <a href="#_git_add"><code>git add</code></a> command is run once again, Git realises that the file has been renamed/moved/both and displays a green coloured <code>R</code> when <code>git status -s</code> is run again.</p>
+</li>
+<li>
+<p>If <code>AD</code> is displayed, the newly staged file can have been renamed, moved, both (renamed and moved) or deleted. In the case of renaming, moving or both, the original file gets forgotten in the next staging and the new file is added. In the case of deletion, the file is simply forgotten in the next staging.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_commit"><a class="anchor" href="#_git_commit"></a>git commit</h3>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/working-of-commit.jpeg" alt="Working of Commit" width="600" height="600">
+</div>
+</div>
+<div class="sect3">
+<h4 id="_command_6"><a class="anchor" href="#_command_6"></a>Command</h4>
+<div class="paragraph">
+<p><code>git commit &lt;flags_&amp;_options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_5"><a class="anchor" href="#_prerequisites_5"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging (staging area/index)</a></p>
+</li>
+<li>
+<p><a href="#_sha1">SHA1</a></p>
+</li>
+<li>
+<p><a href="#_head">HEAD</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_7"><a class="anchor" href="#_description_7"></a>Description</h4>
+<div class="paragraph">
+<p>A commit is simply a checkpoint telling Git to track all changes that have occurred up to the current point using the last commit as a comparison.</p>
+</div>
+<div class="paragraph">
+<p>A commit is carried out only if there are files in the staging area, so make sure to run <a href="#_git_add"><code>git add</code></a> before this command.</p>
+</div>
+<div class="paragraph">
+<p>Every commit has a unique <strong>SHA1</strong> associated with it.</p>
+</div>
+<div class="paragraph">
+<p>Use <a href="#_git_log"><code>git log</code></a> &amp; <a href="#_git_show"><code>git show</code></a> commands to get information on commits.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/important.png" alt="Important">
+</td>
+<td class="content">
+Always <a href="#_git_pull">pull</a> before committing &amp; pushing.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+Commit <em>related</em> changes.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+Commit changes frequently. This makes it easier to revert back to older versions to correct mistakes.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+<em>Don&#8217;t</em> commit half-done or incomplete work.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_commit_messagetitle"><a class="anchor" href="#_commit_messagetitle"></a>Commit message/title</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Every commit has a commit message associated with it which describes the overall change made.</p>
+</li>
+<li>
+<p>Short, crisp and to-the-point commit messages are preferred (&lt;50 characters).</p>
+</li>
+<li>
+<p>Use the imperative, present tense (eg: 'change', not 'changed' or 'changes') in commit messages, to be consistent with generated messages from commands like <code>git merge</code>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Another way to think about commit messages is to write them such that the codebase is being instructed to do something.</p>
+</li>
+<li>
+<p>Eg: <code>git commit -m ":truck: feat: Implement Debouncing for search box"</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>General commit message structure below</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-plaintext hljs" data-lang="plaintext">  :sparkles: feat: add hat wobble (#26)
+  ^--------^ ^---^ ^------------^ ^---^
+       |       |         |          |
+       |       |         |          +----&gt; PR or issue resolved (if any).
+       |       |         |
+       |       |         +----&gt; Summary in present tense.
+       |       |
+       |       +----&gt; Type:- chore, docs, feat, fix, refactor,style, test, etc.
+       |
+       +----&gt; Emoji:- :tada: :bookmark: :sparkles: :bug: :books: :wrench: :truck:</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/important.png" alt="Important">
+</td>
+<td class="content">
+More on <a href="https://gist.github.com/rishavpandey43/84665ffe3cea76400d8e5a1ad7133a79" target="_blank" rel="noopener">types and emojis</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_7"><a class="anchor" href="#_optionsflags_7"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option_3"><a class="anchor" href="#_no_option_3"></a>No option</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Just running <code>git commit</code> will launch a text editor prompting you for a commit message.</p>
+</li>
+<li>
+<p>After you&#8217;ve entered a message, save the file and close the editor using <code>:wq</code> or just save and exit the editor to create the actual commit.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_m_commit_msg"><a class="anchor" href="#_m_commit_msg"></a>-m "&lt;commit_msg&gt;"</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Avoids opening a text editor by providing the commit message in the Command Prompt, Terminal, Powershell, etc&#8230;&#8203;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_m_commit_message_m_commit_description"><a class="anchor" href="#_m_commit_message_m_commit_description"></a>-m "&lt;commit_message&gt;" -m "&lt;commit_description&gt;"</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Enter the commit message and commit description if needed.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_a_or_all"><a class="anchor" href="#_a_or_all"></a>-a or --all</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Automatically stages files that have been modified or deleted, but untracked files are not affected.</p>
+</li>
+<li>
+<p>Eg: <code>git commit -a -m "&lt;commit_message&gt;"</code> or <code>git commit -am "&lt;commit_message&gt;"</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_amend"><a class="anchor" href="#_amend"></a>--amend</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To change the commit message of the latest commit.</p>
+</li>
+<li>
+<p>This will open a text editor to change the commit message. Once the file is saved and closed, the changes are made.</p>
+</li>
+<li>
+<p>To do it directly from the command line use <code>git commit --amend -m "&lt;new_commit_msg&gt;" -m "&lt;new_commit_description&gt;"</code>. (Commit description is optional.)</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This command will change the commit message of the latest commit only. Refer to <a href="#_git_rebase"><code>git rebase</code></a> for changing older commit messages.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/caution.png" alt="Caution">
+</td>
+<td class="content">
+Any amend command re-writes the history of the repository as it entirely replaces the previous latest commit with the new one, so use this only for commits that are not <a href="#_git_push">pushed</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_amend_no_edit"><a class="anchor" href="#_amend_no_edit"></a>--amend --no-edit</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Allows amending a commit without having to change the commit message originally/already associated with that commit.</p>
+</li>
+<li>
+<p>One usecase can be that if a user has forgotten to add a few files to the last commit, they can add the files using <a href="#_git_add"><code>git add</code></a> and then amend the last commit with the <code>--no-edit</code> option.</p>
+</li>
+<li>
+<p>Eg: <code>git commit --amend --no-edit</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_amend_authorauthor_name_authoremail_com"><a class="anchor" href="#_amend_authorauthor_name_authoremail_com"></a>--amend --author="Author Name &lt;<a href="mailto:author@email.com">author@email.com</a>&gt;"</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Allows changing the author of the last commit. This does not change the committer of the previous commit.</p>
+</li>
+<li>
+<p>Eg: <code>git commit --amend --author="Harsh Kapadia &lt;<a href="mailto:contact@harshkapadia.me">contact@harshkapadia.me</a>&gt;</code></p>
+</li>
+<li>
+<p>If both, the author and the committer of the last commit need to be changed, edit the <a href="#_git_config">local or global Git config</a> and then amend the last commit using the <code>git commit --amend --no-edit</code> command.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_allow_empty"><a class="anchor" href="#_allow_empty"></a>--allow-empty</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Allows creating a commit without making any changes.</p>
+</li>
+<li>
+<p>One usecase can be to trigger a CI/CD workflow without making changes to the project.</p>
+</li>
+<li>
+<p>Eg: <code>git commit --allow-empty -m "&lt;commit_message&gt;"</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_m_add_only_this_file_ext_from_all_staged_files_only_this_file_ext"><a class="anchor" href="#_m_add_only_this_file_ext_from_all_staged_files_only_this_file_ext"></a>-m "Add only_this_file.ext from all staged files" only_this_file.ext</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Partially committing staged changes</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_s_or_signoff"><a class="anchor" href="#_s_or_signoff"></a>-s or --signoff</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Adds <code>Signed-off-by: Author Name &lt;<a href="mailto:author@email.com">author@email.com</a>&gt;</code> at the end of the commit message.</p>
+</li>
+<li>
+<p>The meaning of a signoff depends on the project being contributed to.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg: The Git and Linux Kernel projects use the signoff as a way to certify that the committer agrees with the <a href="https://developercertificate.org" target="_blank" rel="noopener">Developer&#8217;s Certificate of Origin</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_e_or_edit"><a class="anchor" href="#_e_or_edit"></a>-e or --edit</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Forces opening the default Git/commit editor configured.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_git_ls_tree_full_tree_r_head"><a class="anchor" href="#_git_ls_tree_full_tree_r_head"></a>git ls-tree --full-tree -r HEAD</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>This command shows all files within your git repo that it is tracking.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_log">git log</a></p>
+</li>
+<li>
+<p><a href="#_git_show">git show</a></p>
+</li>
+<li>
+<p><a href="#_common_mistakes_how_to_correct_them">Amending a commit</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_log"><a class="anchor" href="#_git_log"></a>git log</h3>
+<div class="sect3">
+<h4 id="_command_7"><a class="anchor" href="#_command_7"></a>Command</h4>
+<div class="paragraph">
+<p><code>git log &lt;options_&amp;_flags&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisite"><a class="anchor" href="#_prerequisite"></a>Prerequisite</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_sha1">SHA1</a></p>
+</li>
+<li>
+<p><a href="#_head">HEAD</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_8"><a class="anchor" href="#_description_8"></a>Description</h4>
+<div class="paragraph">
+<p>It is a running record of commits. It shows all the commits reachable from the current HEAD (where the next commit will attach).</p>
+</div>
+<div class="paragraph">
+<p>Implicitly means <code>git log HEAD</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_8"><a class="anchor" href="#_optionsflags_8"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_commit_sha1"><a class="anchor" href="#_commit_sha1"></a>&lt;commit_SHA1&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>It will display the details of that commit.</p>
+</li>
+<li>
+<p>For more details of the commit, use <a href="#_git_show"><code>git show</code></a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_branch_name"><a class="anchor" href="#_branch_name"></a>&lt;branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>It will display the commit log of that branch.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_oneline"><a class="anchor" href="#_oneline"></a>--oneline</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Displays the first 7 characters of the SHA1 and the commit message.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_graph"><a class="anchor" href="#_graph"></a>--graph</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>It will display commits as a graph.</p>
+</li>
+<li>
+<p>To make it look better, use the <code>--oneline</code> or/and <code>--decorate</code> flags.</p>
+</li>
+<li>
+<p>Eg: <code>git log --graph --oneline --decorate</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_stat"><a class="anchor" href="#_stat"></a>--stat</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Displays the files and no. of lines added or removed, in each commit.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_patch_or_p_no_of_commits_to_be_displayed"><a class="anchor" href="#_patch_or_p_no_of_commits_to_be_displayed"></a>'--patch' or '-p -&lt;no_of_commits_to_be_displayed&gt;'</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Gives details of files changed, specific changes and location of changes in the file.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_show">git show</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_rm"><a class="anchor" href="#_git_rm"></a>git rm</h3>
+<div class="sect3">
+<h4 id="_command_8"><a class="anchor" href="#_command_8"></a>Command</h4>
+<div class="paragraph">
+<p><code>git rm &lt;flags&gt; &lt;file_name.ext&gt;</code> where `ext`stands for the extension of the file.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisite_2"><a class="anchor" href="#_prerequisite_2"></a>Prerequisite</h4>
+<div class="paragraph">
+<p>The following term is required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging (staging area/index)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_9"><a class="anchor" href="#_description_9"></a>Description</h4>
+<div class="paragraph">
+<p>To remove files from the working tree and from the index.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_9"><a class="anchor" href="#_optionsflags_9"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_cached_file_name_ext"><a class="anchor" href="#_cached_file_name_ext"></a>--cached &lt;file_name.ext&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To unstage a particular file (ie, remove file from the staging area).</p>
+</li>
+<li>
+<p>use <code>""</code> if the file name has spaces in between.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_r_cached"><a class="anchor" href="#_r_cached"></a>-r --cached .</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg: <code>git rm -r --cached .</code></p>
+</li>
+<li>
+<p>Recursive command to remove all files from the staging area.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add">Add files to staging area (<code>git add</code>)</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/git-local-remote-2.png" alt="Git local &amp; remote commands chart #2" width="600" height="600">
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_pull"><a class="anchor" href="#_git_pull"></a>git pull</h3>
+<div class="sect3">
+<h4 id="_command_9"><a class="anchor" href="#_command_9"></a>Command</h4>
+<div class="paragraph">
+<p><code>git pull &lt;remote_repo_alias&gt; &lt;remote_branch_name&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Eg: <code>git pull origin master</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_6"><a class="anchor" href="#_prerequisites_6"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_10"><a class="anchor" href="#_description_10"></a>Description</h4>
+<div class="paragraph">
+<p>Pulls (brings) the latest code from the remote repo.</p>
+</div>
+<div class="paragraph">
+<p>To fetch and download content from a remote repository and immediately update the local repository to match the content.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://www.git-tower.com/learn/git/faq/difference-between-git-fetch-git-pull" target="_blank" rel="noopener">Difference between <code>git pull</code> and <code>git fetch</code></a></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In simple terms, <code>git pull</code> does a <code>git fetch</code> followed by a <code>git merge</code>.</p>
+</li>
+<li>
+<p><code>git pull</code> automatically merges commits without letting you review them first. If you don’t closely manage your branches, you may run into frequent conflicts.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_fetch">git fetch</a></p>
+</li>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_fetch"><a class="anchor" href="#_git_fetch"></a>git fetch</h3>
+<div class="sect3">
+<h4 id="_command_10"><a class="anchor" href="#_command_10"></a>Command</h4>
+<div class="paragraph">
+<p><code>git fetch &lt;remote_repo_alias&gt; &lt;branch_name&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_7"><a class="anchor" href="#_prerequisites_7"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_11"><a class="anchor" href="#_description_11"></a>Description</h4>
+<div class="paragraph">
+<p>On running <code>git fetch</code>, Git gathers any commits from the target branch that do not exist in the current local branch and stores them in the local repository. However, it does not merge them with the current branch (unlike <a href="#_git_pull"><code>git pull</code></a>).</p>
+</div>
+<div class="paragraph">
+<p>This is particularly useful if you need to keep your repository up to date, but are working on something that might break if you update your files.</p>
+</div>
+<div class="paragraph">
+<p>To integrate the commits into your master branch, you use <a href="#_git_merge"><code>git merge</code></a>.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_pull">git pull</a></p>
+</li>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_clone"><a class="anchor" href="#_git_clone"></a>git clone</h3>
+<div class="sect3">
+<h4 id="_command_11"><a class="anchor" href="#_command_11"></a>Command</h4>
+<div class="paragraph">
+<p><code>git clone &lt;remote_repo_url&gt;.git</code></p>
+</div>
+<div class="paragraph word-break-all">
+<p>Eg:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>git clone <a href="https://github.com/HarshKapadia2/git_basics.git" class="bare">https://github.com/HarshKapadia2/git_basics.git</a></code></p>
+</li>
+<li>
+<p><code>git clone ssh://username@hostname:port/absolute/path/to/repo</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_8"><a class="anchor" href="#_prerequisites_8"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_12"><a class="anchor" href="#_description_12"></a>Description</h4>
+<div class="paragraph">
+<p>Clone/copy an entire <a href="#_repositories_its_types">local or a remote repository</a> into the current directory (to which the CLI is pointing).</p>
+</div>
+<div class="paragraph">
+<p>A new directory will be created with the name of the repository. <code>cd</code> (change directory) into that directory to start using it.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_10"><a class="anchor" href="#_optionsflags_10"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option_4"><a class="anchor" href="#_no_option_4"></a>No option</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>The <a href="#_default_branch">default branch</a> of the local or remote repository will be cloned into a new directory with the same name as the repository.</p>
+</li>
+</ul>
+</div>
+<div class="ulist word-break-all">
+<ul>
+<li>
+<p>Cloning a remote repository: <code>git clone <a href="https://github.com/HarshKapadia2/git_basics.git" class="bare">https://github.com/HarshKapadia2/git_basics.git</a></code></p>
+</li>
+<li>
+<p>Cloning a local repository: <code>git clone x:/coding/git/local_repo</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_b_branch_name_or_branch_branch_name"><a class="anchor" href="#_b_branch_name_or_branch_branch_name"></a>-b &lt;branch_name&gt; or --branch &lt;branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Clone only a specific branch of a remote repo.</p>
+</li>
+<li>
+<p>It is useful to fetch the required branch quickly to fix the issues in a big project.</p>
+</li>
+</ul>
+</div>
+<div class="ulist word-break-all">
+<ul>
+<li>
+<p>Eg: <code>git clone -b main <a href="https://github.com/HarshKapadia2/git_basics.git" class="bare">https://github.com/HarshKapadia2/git_basics.git</a></code> or <code>git clone -b main --single-branch <a href="https://github.com/HarshKapadia2/git_basics.git" class="bare">https://github.com/HarshKapadia2/git_basics.git</a></code></p>
+</li>
+<li>
+<p><code>--single-branch</code> is assumed.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_depth_depth_number"><a class="anchor" href="#_depth_depth_number"></a>--depth &lt;depth_number&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Shallow clone</strong> only upto a certain number of latest commits and history either in a <code>--single-branch</code> (default) or in all branches (<code>--no-single-branch</code>).</p>
+</li>
+<li>
+<p>Specify the branch name using <code>-b</code> or <code>--branch</code> for <code>--single-branch</code>. The <code>main</code> (previously called <code>master</code>) branch is assumed, if not specified.</p>
+</li>
+</ul>
+</div>
+<div class="ulist word-break-all">
+<ul>
+<li>
+<p>Eg: <code>git clone -b v2 --depth 1 <a href="https://github.com/HarshKapadia2/attendance_manager.git" class="bare">https://github.com/HarshKapadia2/attendance_manager.git</a></code></p>
+</li>
+<li>
+<p>With <code>--no-single-branch</code>, use <a href="#_git_branch"><code>git branch -a</code></a> to view the fetched branches and <a href="#_git_switch"><code>git switch &lt;branch_name&gt;</code></a> to use it.</p>
+</li>
+<li>
+<p>Eg: <code>git clone --no-single-branch --depth 1 <a href="https://github.com/HarshKapadia2/attendance_manager.git" class="bare">https://github.com/HarshKapadia2/attendance_manager.git</a></code></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/warning.png" alt="Warning">
+</td>
+<td class="content">
+<a href="https://stackoverflow.com/a/28985327/11958552" target="_blank" rel="noopener">Shallow clones cannot be pushed to a new repository</a>. The shallow clone will either have to be [unshallowed] or the <a href="https://git.harshkapadia.me/#_the_git_directory" target="_blank" rel="noopener"><code>.git</code> directory</a> will have to be deleted (start afresh by <a href="#_git_init">initializing a new repository</a>).
+</td>
+</tr>
+</table>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.ithands.com/blog/advanced-git-features/#:~:text=Cloning%20a%20Specific%20Branch" target="_blank" rel="noopener"><code>-b</code> reference</a></p>
+</li>
+<li>
+<p><a href="https://linuxhint.com/git-shallow-clone-and-clone-depth" target="_blank" rel="noopener">Shallow clone reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_merge"><a class="anchor" href="#_git_merge"></a>git merge</h3>
+<div class="sect3">
+<h4 id="_command_12"><a class="anchor" href="#_command_12"></a>Command</h4>
+<div class="paragraph">
+<p><code>git merge &lt;branch_name&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_9"><a class="anchor" href="#_prerequisites_9"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_head">HEAD</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_13"><a class="anchor" href="#_description_13"></a>Description</h4>
+<div class="paragraph">
+<p>The <code>git merge</code> command&#8217;s primary responsibility is to combine separate branches and resolve any conflicting edits.</p>
+</div>
+<div class="paragraph">
+<p>Merging is Git&#8217;s way of putting a forked history back together again.</p>
+</div>
+<div class="paragraph">
+<p>The <code>git merge</code> command lets you take the independent lines of development created by <a href="#_git_branch"><code>git branch</code></a> or <a href="#_git_checkout"><code>git checkout</code></a> and integrate them into a single branch.</p>
+</div>
+<div class="paragraph">
+<p>Preparing to merge:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Make sure to be in the branch (<code><a href="#_git_checkout">git checkout</a> &lt;receiving_ranch&gt;</code>) you want to merge another branch into (let this branch be called <code>receiving_branch</code>).</p>
+</li>
+<li>
+<p>Make sure the receiving branch and the merging branch are up-to-date with the latest remote changes.</p>
+</li>
+<li>
+<p>Merge using <code>git merge &lt;merging_branch&gt;</code></p>
+</li>
+<li>
+<p>Eg: If you want to merge the 'feature' branch into the 'master' branch, run <code>git checkout master</code> (if you aren&#8217;t already in the master branch, ie, if your HEAD points to another branch) and then run <code>git merge feature</code>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This <strong>does not</strong> create a new commit signifying the merge.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+The branch can be safely deleted.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Merges are of mainly two types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fast forward merges (usually for small and short develop-duration features)</p>
+</li>
+<li>
+<p>Three way merges (usually for long ranging tasks and features)</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/types-of-merges.jpg" alt="Types of merges" width="600" height="600">
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<a href="#_git_push"><code>git push</code></a> is allowed only if you have a fast forward merge.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><a href="https://www.atlassian.com/git/tutorials/using-branches/git-merge" target="_blank" rel="noopener">Further details</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<a href="#_merge_conflicts">Managing <strong>merge conflicts</strong> (using both CLIs and GUIs)</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_11"><a class="anchor" href="#_optionsflags_11"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_abort"><a class="anchor" href="#_abort"></a>--abort</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>This will exit from the merge process and return the branch to the state before the merge began.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_no_ff_merging_branch_name"><a class="anchor" href="#_no_ff_merging_branch_name"></a>--no-ff &lt;merging_branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>If a fast forward merge is to be carried out, but even then create a new merge commit for the symbolic merging, this flag &amp; option can be used.</p>
+</li>
+<li>
+<p>The text editor will open for a message. Save the merge message and close the file in the editor to complete the merge.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This is useful for documenting all merges that occur in a repository, as a merge without this flag does not create a new commit.
+</td>
+</tr>
+</table>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+<li>
+<p><a href="#_git_branch">git branch</a></p>
+</li>
+<li>
+<p><a href="#_git_pull">git pull</a></p>
+</li>
+<li>
+<p><a href="#_git_fetch">git fetch</a></p>
+</li>
+<li>
+<p><a href="#_merge_conflicts">Merge Conflicts</a></p>
+</li>
+<li>
+<p><a href="#_git_branch">git branch</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_branch"><a class="anchor" href="#_git_branch"></a>git branch</h3>
+<div class="sect3">
+<h4 id="_command_13"><a class="anchor" href="#_command_13"></a>Command</h4>
+<div class="paragraph">
+<p><code>git branch &lt;flags&gt; &lt;options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_10"><a class="anchor" href="#_prerequisites_10"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following term is required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_14"><a class="anchor" href="#_description_14"></a>Description</h4>
+<div class="paragraph">
+<p>The <code>git branch</code> command lets the user create, list, rename and delete branches.</p>
+</div>
+<div class="paragraph">
+<p>It doesn’t let the user switch between branches or put a forked history back together again. For this reason, git branch is tightly integrated with the <a href="#_git_checkout"><code>git checkout</code></a> and <a href="#_git_merge"><code>git merge</code></a> commands.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://www.atlassian.com/git/tutorials/using-branches" target="_blank" rel="noopener">Further details</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_12"><a class="anchor" href="#_optionsflags_12"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_list_or_no_option"><a class="anchor" href="#_list_or_no_option"></a>--list or &lt;no_option&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List all of the local branches in the local <a href="#_repository">repository</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_a"><a class="anchor" href="#_a"></a>-a</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Lists all, ie, local and fetched remote branches.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_branch_name_2"><a class="anchor" href="#_branch_name_2"></a>&lt;branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Creates a new branch, but this does not check out the new branch.</p>
+</li>
+<li>
+<p>Use <a href="#_git_switch"><code>git switch</code></a> or <a href="#_git_checkout"><code>git checkout</code></a> to check out (view/switch to) the new branch.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_d_branch_name"><a class="anchor" href="#_d_branch_name"></a>-d &lt;branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Delete the specified branch.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+If the currently checked out branch is to be deleted, <a href="#_git_checkout">switch to a different branch</a> and then run the above command.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This is a safe operation as Git prevents the deletion of the branch if it has unmerged changes.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_d_branch_name_2"><a class="anchor" href="#_d_branch_name_2"></a>-D &lt;branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Force delete the specified branch, even if it has unmerged changes.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+If the currently checked out branch is to be deleted, <a href="#_git_checkout">switch to a different branch</a> and then run the above command.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_m_new_branch_name_or_m_new_branch_name"><a class="anchor" href="#_m_new_branch_name_or_m_new_branch_name"></a>'-m &lt;new_branch_name&gt;' or '-M &lt;new_branch_name&gt;'</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Rename the current branch to <code>new_branch_name</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_show_current"><a class="anchor" href="#_show_current"></a>--show-current</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Print the current name of the branch.</p>
+</li>
+<li>
+<p>Does not print anything in the <a href="#_detached_head">detached HEAD</a> state.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_checkout"><a class="anchor" href="#_git_checkout"></a>git checkout</h3>
+<div class="sect3">
+<h4 id="_command_14"><a class="anchor" href="#_command_14"></a>Command</h4>
+<div class="paragraph">
+<p><code>git checkout &lt;flags&gt; &lt;options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_11"><a class="anchor" href="#_prerequisites_11"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_head">HEAD</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_15"><a class="anchor" href="#_description_15"></a>Description</h4>
+<div class="paragraph">
+<p>The git checkout command operates upon three distinct entities: files, commits, and branches.</p>
+</div>
+<div class="paragraph">
+<p>The git checkout command lets you navigate between the branches created by <a href="#_git_branch"><code>git branch</code></a>.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://www.atlassian.com/git/tutorials/using-branches/git-checkout" target="_blank" rel="noopener">Further details</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_13"><a class="anchor" href="#_optionsflags_13"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_new_branch_name"><a class="anchor" href="#_new_branch_name"></a>&lt;new_branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Switches to / views / checks out a branch with the name <code>new_branch_name</code>.</p>
+</li>
+<li>
+<p>Eg: <code>git checkout feature_branch</code></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<a href="#_git_switch"><code>git switch</code></a> can also be used to achieve the same result.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_b_new_branch_name"><a class="anchor" href="#_b_new_branch_name"></a>-b &lt;new_branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Creates a new branch &amp; checks it out (switches to it) as well.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+The new branch is created from the curent HEAD.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_b_new_branch_name_existing_branch_name"><a class="anchor" href="#_b_new_branch_name_existing_branch_name"></a>-b &lt;new_branch_name&gt; &lt;existing_branch_name&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Creates a new branch &amp; checks it out (switches to it) as well.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+The new branch is created from the last commit of the <code>existing_branch_name</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_commits_sha"><a class="anchor" href="#_commits_sha"></a>&lt;commit&#8217;s_SHA&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>You can checkout a specific commit.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This condition will land you in a <a href="#_head">detached HEAD</a> state.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_file_name_ext_2"><a class="anchor" href="#_file_name_ext_2"></a>&lt;file_name.ext&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To replace a modified file in the working directory/copy with the added/committed state version of that file.</p>
+</li>
+<li>
+<p>If there are no staged changes, then the copy of the file in the local <a href="#_repository">repository</a> is used, otherwise the current file is overwritten by the staged copy of the file.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<a href="#_git_restore"><code>git restore</code></a> can also be used to achieve the same result.
+</td>
+</tr>
+</table>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+<li>
+<p><a href="#_git_branch">git branch</a></p>
+</li>
+<li>
+<p><a href="#_git_restore">git restore</a></p>
+</li>
+<li>
+<p><a href="#_git_switch">git switch</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_remote"><a class="anchor" href="#_git_remote"></a>git remote</h3>
+<div class="sect3">
+<h4 id="_command_15"><a class="anchor" href="#_command_15"></a>Command</h4>
+<div class="paragraph">
+<p><code>git remote &lt;options_&amp;_flags&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_12"><a class="anchor" href="#_prerequisites_12"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following term is required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_16"><a class="anchor" href="#_description_16"></a>Description</h4>
+<div class="paragraph">
+<p>Helps to make, view or break connections to other remote or local repositories.</p>
+</div>
+<div class="paragraph">
+<p>To add a remote repo to a local repo:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Create a remote repo on GitHub, GitLab, BitBucket, etc.</p>
+</li>
+<li>
+<p>On the CLI, type <code>git remote add origin &lt;link_to_repo&gt;.git</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_14"><a class="anchor" href="#_optionsflags_14"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option_5"><a class="anchor" href="#_no_option_5"></a>&lt;no_option&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Lists the repos to which connections exist.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_v_or_verbose"><a class="anchor" href="#_v_or_verbose"></a>-v or --verbose</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>It gives the <a href="#_aliases">alias</a> and corresponding URL of the connected repos.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_add_connecting_repo_alias_connecting_repo_url_git"><a class="anchor" href="#_add_connecting_repo_alias_connecting_repo_url_git"></a>add &lt;connecting_repo_alias&gt; &lt;connecting_repo_url&gt;&lt;.git&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To connect to a local or remote repo.</p>
+</li>
+</ul>
+</div>
+<div class="ulist word-break-all">
+<ul>
+<li>
+<p>To connect to a remote repo: <code>git remote add origin <a href="https://github.com/HarshKapadia2/git_basics.git" class="bare">https://github.com/HarshKapadia2/git_basics.git</a></code></p>
+</li>
+<li>
+<p>To connect to a local repo: <code>git remote add origin x:/coding/git/local_repo</code></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_rm_connected_repo_alias"><a class="anchor" href="#_rm_connected_repo_alias"></a>rm &lt;connected_repo_alias&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Removes an existing repo connection.</p>
+</li>
+<li>
+<p>Eg: <code>git remote rm origin</code></p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+This command only removes the connection between two repos. It does not delete any data.
+</td>
+</tr>
+</table>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_push"><a class="anchor" href="#_git_push"></a>git push</h3>
+<div class="sect3">
+<h4 id="_command_16"><a class="anchor" href="#_command_16"></a>Command</h4>
+<div class="paragraph">
+<p><code>git push -u &lt;remote_repo_alias&gt; &lt;remote_branch_name&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_13"><a class="anchor" href="#_prerequisites_13"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following terms are required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_aliases">Aliases</a></p>
+</li>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_17"><a class="anchor" href="#_description_17"></a>Description</h4>
+<div class="paragraph">
+<p>This command is used to transfer files from the local repo to the remote repo.</p>
+</div>
+<div class="paragraph">
+<p>To set up a remote repo, refer to <a href="#_git_remote"><code>git remote</code></a> and [<code>creating a repo on GitHub</code>].</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/warning.png" alt="Warning">
+</td>
+<td class="content">
+If the push is to a newly created empty repository on GitHub, the <a href="#_main_vs_master_2"><code>main</code> vs <code>master</code> default branch issue</a> might cause it to fail.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/git-push.jpeg" alt="Git push illustration" width="600" height="600">
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/fast-forward-merge.png" alt="Fast forward merge" width="600" height="600">
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+From the two pictures above, it can be inferred that Git will allow pushing only if the push results in a fast-forward merge.
+</td>
+</tr>
+</table>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_show"><a class="anchor" href="#_git_show"></a>git show</h3>
+<div class="sect3">
+<h4 id="_command_17"><a class="anchor" href="#_command_17"></a>Command</h4>
+<div class="paragraph">
+<p><code>git show &lt;options&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisite_3"><a class="anchor" href="#_prerequisite_3"></a>Prerequisite</h4>
+<div class="paragraph">
+<p>The following term is required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_sha1">SHA1</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_18"><a class="anchor" href="#_description_18"></a>Description</h4>
+<div class="paragraph">
+<p>To see information about a specific commit or file. Use <a href="#_git_log"><code>git log</code></a> to get the SHA1 of the required commit.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_15"><a class="anchor" href="#_optionsflags_15"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_commits_sha1"><a class="anchor" href="#_commits_sha1"></a>&lt;commit&#8217;s SHA1&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To see more information about a specific commit than what <code>git log &lt;commit&#8217;s_SHA1&gt;</code> shows.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_name_only_commits_sha1"><a class="anchor" href="#_name_only_commits_sha1"></a>--name-only &lt;commit&#8217;s SHA1&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To view just the name of the files changed in a particular commit.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_file_name_ext_3"><a class="anchor" href="#_file_name_ext_3"></a>:&lt;file_name.ext&gt;</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>To view the contents of committed or staged files.</p>
+</li>
+<li>
+<p>Eg: <code>git show :test_file.txt</code></p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_log">git log</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_stash"><a class="anchor" href="#_git_stash"></a>git stash</h3>
+<div class="sect3">
+<h4 id="_command_18"><a class="anchor" href="#_command_18"></a>Command</h4>
+<div class="paragraph">
+<p><code>git stash</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_19"><a class="anchor" href="#_description_19"></a>Description</h4>
+<div class="paragraph">
+<p>Saving changes temporarily.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+All <a href="#_added_files">tracked</a> and <a href="#_untracked_filed">untracked</a> local changes are stashed, i.e., all changes in the <a href="#_working_tree">working tree</a> are stashed.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><a href="https://www.git-tower.com/learn/git/ebook/en/command-line/branching-merging/stashing" target="_blank" rel="noopener">Commands and explanation</a></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_optionsflags_16"><a class="anchor" href="#_optionsflags_16"></a>Options/Flags</h4>
+<div class="sect4">
+<h5 id="_no_option_6"><a class="anchor" href="#_no_option_6"></a>No option</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Saves the current working tree to the stash.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_list_2"><a class="anchor" href="#_list_2"></a>list</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Lists all the available stashes</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_show_p_stash0"><a class="anchor" href="#_show_p_stash0"></a>show -p stash@{0}</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Shows the changes in a particular stash entry.</p>
+</li>
+<li>
+<p>Find the stash number using the <code>git stash list</code> command.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_pop"><a class="anchor" href="#_pop"></a>pop</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Apply the changes of the latest stash entry.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_reset"><a class="anchor" href="#_git_reset"></a>git reset</h3>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_revert"><a class="anchor" href="#_git_revert"></a>git revert</h3>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_rebase"><a class="anchor" href="#_git_rebase"></a>git rebase</h3>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_bisect"><a class="anchor" href="#_git_bisect"></a>git bisect</h3>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_diff"><a class="anchor" href="#_git_diff"></a>git diff</h3>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_switch"><a class="anchor" href="#_git_switch"></a>git switch</h3>
+<div class="sect3">
+<h4 id="_command_19"><a class="anchor" href="#_command_19"></a>Command</h4>
+<div class="paragraph">
+<p><code>git switch &lt;branch_name&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_14"><a class="anchor" href="#_prerequisites_14"></a>Prerequisites</h4>
+<div class="paragraph">
+<p>The following term is required to be understood:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_branches">Branches</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_20"><a class="anchor" href="#_description_20"></a>Description</h4>
+<div class="paragraph">
+<p>Switch to/view/check out a branch.</p>
+</div>
+<div class="paragraph">
+<p>Similar to <a href="#_git_checkout"><code>git checkout</code></a>.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git_restore"><a class="anchor" href="#_git_restore"></a>git restore</h3>
+<div class="sect3">
+<h4 id="_command_20"><a class="anchor" href="#_command_20"></a>Command</h4>
+<div class="paragraph">
+<p><code>git restore &lt;file_name.ext&gt;</code></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_description_21"><a class="anchor" href="#_description_21"></a>Description</h4>
+<div class="paragraph">
+<p>To replace a modified file in the working directory/copy with the added/committed state version of that file.</p>
+</div>
+<div class="paragraph">
+<p>If there are no staged changes, then the copy of the file in the local <a href="#_repository">repository</a> is used, otherwise the current file is overwritten by the staged copy of the file.</p>
+</div>
+<div class="paragraph">
+<p>Similar to <a href="#_git_checkout"><code>git checkout</code></a>.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_general_2"><a class="anchor" href="#_general_2"></a>General #2</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_merge_conflicts"><a class="anchor" href="#_merge_conflicts"></a>Merge Conflicts</h3>
+<div class="sect3">
+<h4 id="_cli"><a class="anchor" href="#_cli"></a>CLI</h4>
+
+</div>
+<div class="sect3">
+<h4 id="_gui"><a class="anchor" href="#_gui"></a>GUI</h4>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sync_a_fork_with_its_original_repo"><a class="anchor" href="#_sync_a_fork_with_its_original_repo"></a>Sync a Fork with its Original Repo</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Once a repository (repo) is [forked], the forked repo does not receive the latest commits in the original repo.</p>
+</li>
+<li>
+<p>To get those new changes, the forked repo has to be synced with the original repo.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>GitHub has now made syncing a [forked repo] with its original repo very easy.</p>
+</li>
+<li>
+<p>The GUI has buttons to directly do it (as shown in the image below, Fetch upstream &#8594; Fetch and merge). The changes in the synced forked repo only have to be <a href="#_git_pull">pulled</a> to reflect locally.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/fork-syncing.png" alt="GitHub repo: Fetch upstream &#8594; Fetch and merge" width="600" height="600">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The steps below will still work, but are unnecessary for repositories on GitHub.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Steps to be followed</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Connect the <a href="#_repositories_its_types/:~:text=local%20repo">local</a> forked repo with the original <a href="link:#_repositories_its_types/:~:text=remote%20repo">remote</a> repo.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Run <a href="#_git_remote/:~:text=-v"><code>git remote -v</code></a> to list all the remote repos connected to the local forked repo.</p>
+</li>
+<li>
+<p>Add the original (remote) repo as a remote to the local forked repo using <a href="#_git_remote/:~:text=add%20&lt;remote_repo_alias&gt;%20&lt;remote_repo_url&gt;.git"><code>git remote add originalRepo &lt;link_to_original_repo&gt;.git</code></a>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The <a href="#_aliases/:~:text=An%20alias%20can%20be%20given%20to%20the%20remote%20repo">alias</a> for the original remote repo is assumed to be <code>originalRepo</code> here.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Run <a href="#_git_remote/:~:text=-v"><code>git remote -v</code></a> again to check whether it has been added.</p>
+</li>
+<li>
+<p>The original repo is now connected to the local forked repo.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Get the latest changes in the original repo and push the to your forked (remote) repo.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Run <a href="#_git_pull"><code>git pull originalRepo &lt;branch_name&gt;</code></a> to get the latest changes from the original repo.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If there are <a href="#_merge_conflicts">merge conflicts</a>, they have to be handled.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Push the changes to the remote forked repo using <a href="#_git_push"><code>git push -u origin &lt;branch_name&gt;</code></a>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The <a href="#_aliases/:~:text=An%20alias%20can%20be%20given%20to%20the%20remote%20repo">alias</a> for the remote forked repo is assumed to be <code>origin</code> here.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+The <code>git pull</code> step can be split into <code>git fetch</code> &amp; <code>git merge</code> as well.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Summary of the important commands to sync a fork</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">$ git remote add originalRepo &lt;link_to_original_repo&gt;.git
+$ git pull originalRepo &lt;branch_name&gt;
+$ git push -u origin &lt;branch_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>(where <code>originalRepo</code> = original remote repo alias &amp; <code>origin</code> = remote forked repo alias)</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://medium.com/@john_pels/sync-your-git-fork-to-the-original-repo-a57d5084e20e" target="_blank" rel="noopener">Reference article</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_checkout_a_remote_branch"><a class="anchor" href="#_checkout_a_remote_branch"></a>Checkout a Remote Branch</h3>
+<div class="paragraph">
+<p>There can be a situation in which a branch exists on the remote repo, but not in the local repo.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/gh-branch-list-1.png" alt="Branches on GitHub" width="400" height="400">
+</div>
+<div class="title">Two branches in the remote repository</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-1.png" alt="Local branches" width="600" height="600">
+</div>
+<div class="title">Only one branch in the local repository</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In such a situation, the remote branch needs to be <a href="#_description_11">fetched</a> locally and then <a href="#_git_checkout">checked out</a> to be used locally.</p>
+</li>
+<li>
+<p>There are two possibilities</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The remote branch has already been fetched locally, but not checked out.</p>
+</li>
+<li>
+<p>The remote branch has not been fetched.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>To check whether the remote branch has been fetched locally or not, run <a href="#_a"><code>git branch -a</code></a>. <strong>If the branch is listed in red, then it has been fetched locally.</strong></p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_if_the_branch_has_been_fetched_locally"><a class="anchor" href="#_if_the_branch_has_been_fetched_locally"></a>If the Branch has been Fetched Locally</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-2.png" alt="Local and fetched remote branches" width="600" height="600">
+</div>
+<div class="title">'br_1' (in red) has already been fetched</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Run <code>git checkout &lt;fetched_branch_name&gt;</code> or <code>git switch &lt;fetched_branch_name&gt;</code> to switch to the fetched remote branch.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-3.png" alt="Local and fetched remote branches" width="600" height="600">
+</div>
+<div class="title">Successfully switched to 'br_1'!</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_if_the_branch_has_not_been_fetched_locally"><a class="anchor" href="#_if_the_branch_has_not_been_fetched_locally"></a>If the Branch has not been Fetched Locally</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-4.png" alt="Local and fetched remote branches" width="600" height="600">
+</div>
+<div class="title">'br_1' has been not been fetched (not in list)</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fetch the branch using <code>git fetch &lt;remote_repo_alias&gt; &lt;branch_to_be_fetched&gt;</code>.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/fetch-1.png" alt="Fetched remote branch" width="600" height="600">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Run <code>git branch -a</code> to check whether it appears as a fetched branch in red.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-2.png" alt="Local and fetched remote branches" width="600" height="600">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Run <code>git checkout &lt;fetched_branch_name&gt;</code> or <code>git switch &lt;fetched_branch_name&gt;</code> to switch to the fetched remote branch.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branch-3.png" alt="Local and fetched remote branches" width="600" height="600">
+</div>
+<div class="title">Successfully switched to 'br_1'!</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_correcting_common_mistakes"><a class="anchor" href="#_correcting_common_mistakes"></a>Correcting Common Mistakes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are some unwanted things everyone ends up doing while using Git and then one looks up the mistake to find a way to undo it.</p>
+</div>
+<div class="paragraph">
+<p>The following points are solutions to some mistakes that everyone makes</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_unstage_files_stagedadded_by_mistake">Unstage Files Staged/Added by Mistake</a></p>
+</li>
+</ul>
+</div>
+<hr>
+<div class="sect2">
+<h3 id="_unstage_files_stagedadded_by_mistake"><a class="anchor" href="#_unstage_files_stagedadded_by_mistake"></a>Unstage Files Staged/Added by Mistake</h3>
+<div class="paragraph">
+<p>A lot of times files are added/staged by mistake, no matter whether they are new or modified. The solution below will unstage all the files that were staged by mistake.</p>
+</div>
+<div class="sect3">
+<h4 id="_prerequisites_15"><a class="anchor" href="#_prerequisites_15"></a>Prerequisites</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_added_files">Added/staged files</a></p>
+</li>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_solution"><a class="anchor" href="#_solution"></a>Solution</h4>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+The commands below will simply unstage added files and will NOT result in data loss.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>General syntax: <code>git reset HEAD -- "&lt;files/folders/patterns&gt;"</code></p>
+</li>
+<li>
+<p>Files</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For a single file, use <code>git reset HEAD -- "&lt;file_name.ext&gt;"</code>.</p>
+</li>
+<li>
+<p>For multiple files, use <code>git reset HEAD -- "&lt;file_1.ext&gt;" "&lt;file_2.ext&gt;"&#8230;&#8203;</code>.</p>
+</li>
+<li>
+<p>For files with the same extension, use <code>git reset HEAD -- "&lt;*.ext&gt;"</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Directories/folders</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For a single directory, use <code>git reset HEAD -- "&lt;path/to/dir&gt;"</code>.</p>
+</li>
+<li>
+<p>For multiple directories, use <code>git reset HEAD -- "&lt;path/to/dir_1&gt;" "&lt;path/to/dir_2&gt;"&#8230;&#8203;</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>To unstage everything in the staging area, use <code>git reset HEAD</code> or <code>git reset HEAD -- *</code>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_git_internals"><a class="anchor" href="#_git_internals"></a>Git Internals</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Moved to <a href="https://git.harshkapadia.me" target="_blank" rel="noopener">git.harshkapadia.me</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_git_directory"><a class="anchor" href="#_the_git_directory"></a>The <code>.git</code> Directory</h3>
+<div class="paragraph">
+<p>Moved to <a href="https://git.harshkapadia.me" target="_blank" rel="noopener">git.harshkapadia.me</a>.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_objects"><a class="anchor" href="#_git_objects"></a>Git Objects</h3>
+<div class="paragraph">
+<p>Moved to <a href="https://git.harshkapadia.me" target="_blank" rel="noopener">git.harshkapadia.me</a>.</p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_git_deep"><a class="anchor" href="#_git_deep"></a>Git Deep</h3>
+<div class="paragraph">
+<p>Further resources for Git Internals.</p>
+</div>
+<div class="paragraph">
+<p>Moved to <a href="https://git.harshkapadia.me" target="_blank" rel="noopener">git.harshkapadia.me</a>.</p>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_github"><a class="anchor" href="#_github"></a>GitHub</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_what_is_github"><a class="anchor" href="#_what_is_github"></a>What is GitHub?</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>GitHub != Git</strong>, ie, GitHub is not Git.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Git is a revision control system, a tool to manage your source code history.</p>
+</li>
+<li>
+<p><strong>GitHub is a hosting service for Git <a href="#_repository">repositories</a>.</strong></p>
+</li>
+<li>
+<p>So they are not the same thing: Git is the tool, GitHub is the service for projects that use Git.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> is just one such service for Git. Other prominent services include GitLab, Bitbucket, Git Kraken, etc.</p>
+</li>
+<li>
+<p><a href="https://guides.github.com/" target="_blank" rel="noopener">Official GitHub guides</a>.</p>
+</li>
+<li>
+<p><a href="https://help.github.com/en" target="_blank" rel="noopener">Official GitHub documentation</a>.</p>
+</li>
+<li>
+<p><a href="https://opensource.guide/" target="_blank" rel="noopener">A guide to open source by GitHub</a>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_github_repositories"><a class="anchor" href="#_github_repositories"></a>GitHub Repositories</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repository">What is a repository (repo)?</a></p>
+</li>
+<li>
+<p><a href="#_collaborators">Who are collaborators?</a></p>
+</li>
+<li>
+<p><a href="#_contributors">Who are contributors?</a></p>
+</li>
+<li>
+<p>There are two types of repositories on GitHub (These are <a href="#_repositories_its_types">remote repos</a>)</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Public repo</p>
+</li>
+<li>
+<p>Private repo</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Public repo</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A public repository is a repo open for the world to view, download and use (ethically or unethically, depending upon the [license]).</p>
+</li>
+<li>
+<p>Contributors can raise [issues] on the repo and make a [pull request (PR)] to it.</p>
+</li>
+<li>
+<p>Collaborators and the owner can raise [issues] on the repo and push code to it.</p>
+</li>
+<li>
+<p>It is a good way to improve the software and help others by showcasing the code and features as well!</p>
+</li>
+<li>
+<p>A GitHub free user is allowed to make unlimited public repos with unlimited collaborators. (There is a limit on the number of collaborators that can be added by the owner/organisation in 24 hours.)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Private repo</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>A private repo is only open for viewing, downloading and uploading for the collaborator that the repo owner chooses.</p>
+</li>
+<li>
+<p>A private repo will only have collaborators as contributors. Contributors can raise [issues] on the repo and make a [pull request (PR)] to it.</p>
+</li>
+<li>
+<p>Collaborators and the owner can raise [issues] on the repo and push code to it.</p>
+</li>
+<li>
+<p>This type of repo is usually used to work on a project with or without a team, privately.</p>
+</li>
+<li>
+<p>A GitHub free user is allowed to make unlimited private repos with unlimited collaborators. (There is a limit on the number of collaborators that can be added by the owner/organisation in 24 hours.)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repository">Repository (repo)</a></p>
+</li>
+<li>
+<p><a href="#_repositories_its_types">Repos &amp; types</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributor_friendly_repository"><a class="anchor" href="#_contributor_friendly_repository"></a>Contributor Friendly Repository</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Open source is all about opening up projects for the community to use and contribute to! Contributions are a very important aspect of open source. Contributions help the community in improving software/projects that they use, for themselves and others.</p>
+</div>
+<div class="paragraph">
+<p>To make contributions easier, the following files/tools are used in a repository</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_readme_md"><code>README.md</code></a></p>
+</li>
+<li>
+<p><a href="#_contributing_md"><code>CONTRIBUTING.md</code></a></p>
+</li>
+<li>
+<p><a href="#_license"><code>LICENSE</code></a></p>
+</li>
+<li>
+<p><a href="#_code_of_conduct"><code>CODE_OF_CONDUCT.md</code></a></p>
+</li>
+<li>
+<p><a href="#_issues">Issues</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>They are discussed below.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+A good place to get to know how a repository compares with the recommended community standards and add the missing files is the 'Community' tab in the 'Insights' section of a repository.
+</td>
+</tr>
+</table>
+</div>
+<hr>
+<div class="sect2">
+<h3 id="_readme_md"><a class="anchor" href="#_readme_md"></a>README.md</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>README.md</code> file is where all the details of the project are written.</p>
+</li>
+<li>
+<p><code>md</code> stands for 'Markdown', which is a lightweight and very easy to learn markup language to create rich text using a plain text editor.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.youtube.com/watch?v=HUBNt18RFbo" target="_blank" rel="noopener">Video to learn the syntax</a>.</p>
+</li>
+<li>
+<p><a href="https://github.com/tchapi/markdown-cheatsheet" target="_blank" rel="noopener">Markdown cheat sheet</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A <code>README.md</code> file usually includes a brief description of the project with its features, a link to the <a href="#_contributing_md"><code>CONTRIBUTING.md</code></a> file, a link to the <a href="#_code_of_conduct"><code>CODE_OF_CONDUCT</code></a> file, a link to the <a href="#_license"><code>LICENSE</code></a> file and any other section that the repository owner wants to add.</p>
+</li>
+<li>
+<p>Sample template</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-markdown hljs" data-lang="markdown"># repo name (or logo/picture)
+&lt;Add badges (shields) here&gt;
+&lt;Hosting URL of project (if any)&gt;
+&lt;Tag line&gt;
+
+Description of project
+
+## Features
+
+Describe the features of your project.
+
+## Technologies used
+
+List all the technologies used
+
+## Installation
+
+Give steps to install and use your software/project. (Not for contribution purposes.)
+
+## Contributions
+
+Welcome all contributions &amp; add a link to the `CONTRIBUTING.md` file.
+
+## Code of Conduct
+
+Add a link to the `CODE_OF_CONDUCT.md` file.</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+<a href="https://github.com/HarshKapadia2/attendance_management/blob/master/README.md" target="_blank" rel="noopener">Source of the above template</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Badges/shields can be found/made at <a href="https://shields.io/" class="bare external" target="_blank" rel="noopener">https://shields.io/</a>.</p>
+</li>
+<li>
+<p>For a sample README.md template and more information in READMEs, refer to <a href="https://www.makeareadme.com/" class="bare external" target="_blank" rel="noopener">https://www.makeareadme.com/</a>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_contributing_md"><a class="anchor" href="#_contributing_md"></a>CONTRIBUTING.md</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>CONTRIBUTING.md</code> file explains how a contributor should do things like format code, test fixes, and submit patches. It can also include instructions for contributors to set up a local environment.</p>
+</li>
+<li>
+<p><code>md</code> stands for 'Markdown', which is a lightweight and very easy to learn markup language to create rich text using a plain text editor.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.youtube.com/watch?v=HUBNt18RFbo" target="_blank" rel="noopener">A video to learn the syntax</a></p>
+</li>
+<li>
+<p><a href="https://github.com/tchapi/markdown-cheatsheet" target="_blank" rel="noopener">Markdown cheat sheet</a></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A <a href="https://github.com/HarshKapadia2/attendance_management/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">sample template</a></p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_license"><a class="anchor" href="#_license"></a>License</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>An open source license protects contributors and users. Businesses and savvy developers won’t touch a project without this protection.</p>
+</li>
+<li>
+<p><a href="https://opensource.guide/legal/#why-do-people-care-so-much-about-the-legal-side-of-open-source" target="_blank" rel="noopener">The need for an open source license</a>.</p>
+</li>
+<li>
+<p>The license under which a project is released can be changed at any time.</p>
+</li>
+<li>
+<p>it’s hard to go wrong with the <a href="https://choosealicense.com/licenses/mit/" target="_blank" rel="noopener">MIT license</a> as it’s short, very easy to understand and allows anyone to do anything so long as they keep a copy of the license, including the repository owner&#8217;s copyright notice.</p>
+</li>
+<li>
+<p>A good place to choose a license is <a href="https://choosealicense.com/" class="bare external" target="_blank" rel="noopener">https://choosealicense.com/</a>.</p>
+</li>
+<li>
+<p>A commonly used license can be added directly from the 'Community' tab in the 'Insights' section of a repository. If the license is not present in the license section, a file called <code>LICENSE</code> (without an extension) can be created and the content of the license can be pasted in it. (The contents can be found at <a href="https://choosealicense.com/" class="bare external" target="_blank" rel="noopener">https://choosealicense.com/</a>.)</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/warning.png" alt="Warning">
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If certain software doesn’t have a license, that generally means that there is no permission from the creators of the software to use, modify or share the software. Although a code host such as GitHub may allow viewing and forking the code, this does not imply that anyone is permitted to use, modify, or share the software for any purpose.</p>
+</div>
+<div class="paragraph">
+<p>The options are</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ask the maintainers nicely to add a license.</p>
+</li>
+<li>
+<p>Don’t use the software.</p>
+</li>
+<li>
+<p>Negotiate a private license with a lawyer.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><a href="https://eddiejaoude.github.io/book-open-source-tips/#_licensing" target="_blank" rel="noopener">Source of above warning</a></p>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_code_of_conduct"><a class="anchor" href="#_code_of_conduct"></a>Code of Conduct</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>A Code of Conduct (CoC) facilitates healthy and constructive community behavior by establishing expectations for behavior for a project’s participants.</p>
+</li>
+<li>
+<p>The <a href="https://www.contributor-covenant.org/" target="_blank" rel="noopener">Contributor Covenant</a> is a common CoC used by open source projects.</p>
+</li>
+<li>
+<p>A commonly used CoC can be added directly from the 'Community' tab in the 'Insights' section of a repository. If the CoC is not present in the CoC section, a file called <code>CODE_OF_CONDUCT.md</code> can be created and the content of the CoC can be pasted in it.</p>
+</li>
+<li>
+<p><a href="https://opensource.guide/code-of-conduct/" target="_blank" rel="noopener">More information on CoC</a>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Most software projects have a bug tracker of some kind. <a href="#_what_is_github">GitHub’s</a> tracker is called 'Issues', and has its own section in every repository.</p>
+</li>
+<li>
+<p>Issues are a great way to keep track of tasks, enhancements, and bugs for projects. They’re kind of like e-mail, except they can be shared and discussed with the rest of the team.</p>
+</li>
+<li>
+<p>If the <a href="#_github_repositories">repository is public</a>, then anyone can raise an issue.</p>
+</li>
+<li>
+<p>Labels</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Issues have colour coded labels that help categorize and filter issues.</p>
+</li>
+<li>
+<p>Every issue can have multiple labels that can be modified at any time.</p>
+</li>
+<li>
+<p>Some labels are provided by GitHub and they can be custom created as well.</p>
+</li>
+<li>
+<p>Labels for new/beginner contributors:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>good-first-issue</p>
+</li>
+<li>
+<p><a href="#_resources/:~:text=first%20timers%20only">first-timers-only</a></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Issues and pull requests (PRs) can be referred to using <code>#</code>. Every issue and pull request has a number associated with it (usually mentioned at the top of the issue/PR, beside the title.) So <code>#69</code> or <code>#420</code> are examples of how issues/PRs can be referred to, in commit messages, PRs or issues.</p>
+</li>
+<li>
+<p>Refer to <a href="https://guides.github.com/features/issues/" target="_blank" rel="noopener">GitHub’s guide</a> for more on issues.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_terms"><a class="anchor" href="#_terms"></a>Terms</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_repository"><a class="anchor" href="#_repository"></a>Repository</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Git stores information in a data structure called a repository (repo).</p>
+</li>
+<li>
+<p>Simply put, a repo is a place where the history of the user&#8217;s work is stored.</p>
+</li>
+<li>
+<p>Types of repos</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Local repo</p>
+</li>
+<li>
+<p>Remote repo</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Public repo</p>
+</li>
+<li>
+<p>Private repo</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For more information on the types of repos, refer to the <a href="#_repositories_its_types">Repos &amp; types</a> section.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_repositories_its_types">Repos &amp; types</a></p>
+</li>
+<li>
+<p><a href="#_what_is_github">GitHub</a></p>
+</li>
+<li>
+<p><a href="#_github_repositories">GitHub repositories</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_untracked_files"><a class="anchor" href="#_untracked_files"></a>Untracked Files</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Newly created files are untracked files.</p>
+</li>
+<li>
+<p>They are files that have never been added to the local <a href="#_repository">repository</a>.</p>
+</li>
+<li>
+<p>In short: Untracked files are those files which are not in the <a href="#_gitignore_file">.gitignore file</a> and that have never been added to the repo.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add">git add</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_added_files"><a class="anchor" href="#_added_files"></a>Added Files</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>All files not in <a href="#_gitignore_file"><code>.gitignore</code></a> and that have been added to the staging area of the <a href="#_repository">repository</a>.</p>
+</li>
+<li>
+<p>The files are in their latest version (ie, they have not been modified since they were last added).</p>
+</li>
+<li>
+<p>They are also called '<strong>staged files</strong>'.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add"><code>git add</code></a></p>
+</li>
+<li>
+<p><a href="#_staging_staging_areaindex">Staging</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_modified_files"><a class="anchor" href="#_modified_files"></a>Modified Files</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>All files not in the .gitignore, that have been added to the <a href="#_repository">repository (repo)</a> and have been modified since.</p>
+</li>
+<li>
+<p>The files are NOT in their latest version (ie, they have been modified since they were last added).</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add">git add</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_gitignore_file"><a class="anchor" href="#_gitignore_file"></a>.gitignore file</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>.gitignore is a file which tells git which files (or patterns) in the directory it should ignore.</p>
+</li>
+<li>
+<p>It&#8217;s usually used to avoid committing transient files from the working directory/copy (a copy of the most recent state of the files you&#8217;re working on) that aren&#8217;t useful to other collaborators, such as compilation products, temporary files that IDEs create, etc.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_syntax"><a class="anchor" href="#_syntax"></a>Syntax</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Comments start with <code>#</code>.</p>
+</li>
+<li>
+<p>Ignored file names to be written in the format <code>file_name.ext</code>. eg: <code>test.txt</code></p>
+</li>
+<li>
+<p><code>*.ext</code> ignores all files with the extension <code>.ext</code>.</p>
+</li>
+<li>
+<p>If a file is in a directory, use <code>dir_name/file_name.ext</code>.</p>
+</li>
+<li>
+<p>If all the files in a directory need to be excluded, use <code>relative/path/to/dir</code>.</p>
+</li>
+<li>
+<p><a href="https://github.com/github/gitignore" target="_blank" rel="noopener">A resource for .gitignore file templates for different programming languages</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_ignore_files_locally_without_modifying_gitignore"><a class="anchor" href="#_ignore_files_locally_without_modifying_gitignore"></a>Ignore files locally without modifying <code>.gitignore</code></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>You can ignore a file/folder only for your local repository without modifying <code>.gitignore</code> by adding a pattern in <code>.git/info/exclude</code>.</p>
+</li>
+<li>
+<p>The syntax is the same as for <code>.gitignore</code>.</p>
+</li>
+<li>
+<p>This is useful if you want to keep a local <code>TODO</code> list, but don&#8217;t want to commit it to the repository, and don&#8217;t want to modify <code>.gitignore</code> for everyone.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add">git add</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_staging_staging_areaindex"><a class="anchor" href="#_staging_staging_areaindex"></a>Staging (staging area/index)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It notes the <a href="#_added_files">added files</a> in the working directory/copy - a copy of the most recent state of the files you&#8217;re working on.</p>
+</li>
+<li>
+<p>To stage a file is simply to prepare it finely for a commit.</p>
+</li>
+<li>
+<p>Refer to the <a href="#_git_add">diagram</a>.</p>
+</li>
+<li>
+<p>Git, with its index allows you to commit only certain parts of the changes you&#8217;ve done since the last commit.</p>
+</li>
+<li>
+<p><a href="https://medium.com/mindorks/what-is-git-commit-push-pull-log-aliases-fetch-config-clone-56bc52a3601c" target="_blank" rel="noopener">Further Details</a>.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_added_files">Added files</a></p>
+</li>
+<li>
+<p><a href="#_git_add"><code>git add</code></a></p>
+</li>
+<li>
+<p><a href="#_git_rm"><code>git rm</code></a></p>
+</li>
+<li>
+<p><a href="#_git_commit"><code>git commit</code></a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_working_tree"><a class="anchor" href="#_working_tree"></a>Working Tree</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>It notes the untracked files in the working directory/copy - a copy of the most recent state of the files one is working on.</p>
+</li>
+<li>
+<p>Any changes to files will be marked and seen in the Working Tree.</p>
+</li>
+<li>
+<p>Here if one makes changes and do not explicitly save them to git, they will lose the changes made to their files.</p>
+</li>
+<li>
+<p>If one makes changes to files in their working tree, git will recognize that are modified, but until they tell git “Hey pay attention to these files,” it won’t save anything that goes on in them.</p>
+</li>
+<li>
+<p><a href="https://medium.com/mindorks/what-is-git-commit-push-pull-log-aliases-fetch-config-clone-56bc52a3601c" target="_blank" rel="noopener">Further details</a>.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_add">git add</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_sha1"><a class="anchor" href="#_sha1"></a>SHA1</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SHA = Secure Hashing Algorithm</p>
+</li>
+<li>
+<p>It is a 40 digit hexadecimal number.</p>
+</li>
+<li>
+<p>Every commit has a unique SHA1 associated with it.</p>
+</li>
+<li>
+<p>All 40 characters are NOT needed for commands. The first 7 to 8 characters of the SHA1 will do.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/working-of-commit.jpeg" alt="Working of commit" width="600" height="600">
+</div>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_commit">git commit</a></p>
+</li>
+<li>
+<p><a href="#_git_log">git log</a></p>
+</li>
+<li>
+<p><a href="#_git_show">git show</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_aliases"><a class="anchor" href="#_aliases"></a>Aliases</h3>
+<div class="quoteblock">
+<blockquote>
+[Aliases] make your Git experience simpler, easier, and more familiar&#8230;&#8203;
+</blockquote>
+<div class="attribution">
+&#8212; Pro Git by Scott Chacon and Ben Straub<br>
+<cite>https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases</cite>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If you don’t want to type the entire text of each of the Git commands, you can easily set up an alias for each command using <code>git config</code>. Here are a couple of examples you may want to set up:</p>
+<div class="literalblock">
+<div class="content">
+<pre>git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.st status</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This means that, for example, instead of typing <code>git commit</code>, you just need to type <code>git ci</code>. As you go on using Git, you’ll probably use other commands frequently as well; don’t hesitate to create new aliases.</p>
+</div>
+</li>
+<li>
+<p>An alias can be given to the remote <a href="#_repository">repo</a> as well, to make pulling and pushing easier.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>You can set custom aliases if you add a remote (ie, remote repo) using <a href="#_git_remote"><code>git remote</code></a>.</p>
+</li>
+<li>
+<p>If you clone a repo using <a href="#_git_clone"><code>git clone</code></a>, the default alias of the remote repo is <code>origin</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_config">git config</a></p>
+</li>
+<li>
+<p><a href="#_git_pull">git pull</a></p>
+</li>
+<li>
+<p><a href="#_git_push">git push</a></p>
+</li>
+<li>
+<p><a href="#_git_remote">git remote</a></p>
+</li>
+<li>
+<p><a href="#_git_clone">git clone</a></p>
+</li>
+<li>
+<p><a href="#_git_fetch">git fetch</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_head"><a class="anchor" href="#_head"></a>HEAD</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>HEAD is a reference to the latest commit in the current <a href="#_branches">branch</a>.</p>
+</li>
+<li>
+<p>When a commit is made, Git automatically sets the HEAD to the latest commit.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+HEAD is contextual. It will point to the latest commit in the current branch.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/working-of-commit.jpeg" alt="Working of Commit" width="600" height="600">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To check where the current HEAD is pointing, run <code>cat .git/HEAD</code> in the root directory.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Eg:</p>
+<div class="literalblock">
+<div class="content">
+<pre># in the 'main' branch
+$ cat .git/HEAD
+ref: refs/heads/main
+$ git switch test_branch
+Switched to branch 'test_branch'
+$ cat .git/HEAD
+ref: refs/heads/test_branch</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div id="_detached_head" class="ulist">
+<ul>
+<li>
+<p>When the HEAD points to a commit that is not the latest commit in a branch, that is a <strong>detached HEAD</strong>. A specific commit can be referred to, using <a href="#_git_checkout"><code>git checkout</code></a>.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+<li>
+<p><a href="#_git_commit">git commit</a></p>
+</li>
+<li>
+<p><a href="#_git_log">git log</a></p>
+</li>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_branches"><a class="anchor" href="#_branches"></a>Branches</h3>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/branches.png" alt="Branches" width="600" height="600">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In Git, branches are a part of everyday development process.</p>
+</li>
+<li>
+<p>Git branches are effectively a pointer to a snapshot of changes.</p>
+</li>
+<li>
+<p>When a new feature is to be added or a bug — no matter how big or how small has to be fixed, a new branch is created to encapsulate the changes.</p>
+</li>
+<li>
+<p>This makes it harder for unstable code to get merged into the main code base, and it gives the chance to clean up the future history before merging it into the main branch.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_default_branch"><a class="anchor" href="#_default_branch"></a>Default Branch</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>The default branch is considered as the base branch.</p>
+</li>
+<li>
+<p>It is usually the most up to date/stable code version.</p>
+</li>
+<li>
+<p>Importance</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This is the branch that is cloned on running <a href="#_git_clone"><code>git clone</code></a>.</p>
+</li>
+<li>
+<p>All pull requests are opened against this base branch unless any other branch is explicitly specified.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Any branch can be made the default branch, but by default it is the 'master' (<a href="#_main_vs_master_1">or 'main'</a>) branch.</p>
+</li>
+<li>
+<p>The default branch can be changed at any time on GitHub from the <a href="#_repository">repository&#8217;s</a> settings and GitHub will point all open pull requests to the new default branch.</p>
+</li>
+<li>
+<p><a href="#_change_default_branch_name">Changing the default branch of the local Git client (using <code>git config</code>)</a> is also possible. If this is done, whenever a new repository is <a href="#_git_init">initialized</a> locally, the default branch will be the new branch name entered in the <code>git config</code> command.</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_branch">git branch</a></p>
+</li>
+<li>
+<p><a href="#_git_checkout">git checkout</a></p>
+</li>
+<li>
+<p><a href="#_git_restore">git restore</a></p>
+</li>
+<li>
+<p><a href="#_git_switch">git switch</a></p>
+</li>
+<li>
+<p><a href="#_git_merge">git merge</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_collaborators"><a class="anchor" href="#_collaborators"></a>Collaborators</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Collaborators are the <a href="#_repository">repository (repo)</a> owner&#8217;s team members/partners.</p>
+</li>
+<li>
+<p>A collaborator has a lot of accesses that a repo owner has.</p>
+</li>
+<li>
+<p>They can directly push to the repository, merge PRs, etc.</p>
+</li>
+<li>
+<p>The owner of the repo can invite any number of collaborator from the <code>settings/manage access</code> section in the repo (there is a limit to the number of invites in 24 hrs).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+A <a href="#_contributors">contributor</a> is a collaborator only if he is chosen to be a collaborator by the owner. So a collaborator is a contributor, but the vice versa is not always true.
+</td>
+</tr>
+</table>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_github_repositories">GitHub Repository</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div class="sect2">
+<h3 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Contributors are people who contribute to <a href="#_repository">repositories</a> to make them better.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/note.png" alt="Note">
+</td>
+<td class="content">
+A contributor is a <a href="#_collaborators">collaborator</a> only if he is chosen to be a collaborator by the owner. So a collaborator is a contributor, but the vice versa is not always true.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_general_contributor_instructions"><a class="anchor" href="#_general_contributor_instructions"></a>General contributor instructions</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>[Fork] the repo.</p>
+</li>
+<li>
+<p><a href="#_git_clone">clone</a> the forked repo locally.</p>
+</li>
+<li>
+<p>Work on the contribution(s) according to the [issues] and/or [<code>CONTRIBUTING.md</code>].</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/tip.png" alt="Tip">
+</td>
+<td class="content">
+Follow correct <a href="#_git_commit">commit message</a> structure. Eg: <code>:bug: fix: Login button position corrected (#26, #32, #33)</code>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_git_push">Push</a> the code to the forked repo.</p>
+</li>
+<li>
+<p>Make a [pull request (PR)]!</p>
+</li>
+</ul>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Related</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_github_repositories">GitHub Repository</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_misc"><a class="anchor" href="#_misc"></a>Misc</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_open_source_programs"><a class="anchor" href="#_open_source_programs"></a>Open Source Programs</h3>
+<div class="sect3">
+<h4 id="_table_of_contents"><a class="anchor" href="#_table_of_contents"></a>Table of Contents</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#_google_summer_of_code">Google Summer of Code</a></p>
+</li>
+<li>
+<p><a href="#_google_season_of_docs">Google Season of Docs</a></p>
+</li>
+<li>
+<p><a href="#_outreachy">Outreachy</a></p>
+</li>
+<li>
+<p><a href="#_major_league_hacking_fellowship">Major League Hacking Fellowship</a></p>
+</li>
+<li>
+<p><a href="#_linux_foundation_mentorship_program">Linux Foundation Mentorship Program</a></p>
+</li>
+<li>
+<p><a href="#_summary">Summary</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_google_summer_of_code"><a class="anchor" href="#_google_summer_of_code"></a>Google Summer of Code</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/gsoc.png" alt="GSoC Logo" width="600" height="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Google Summer of Code (GSoC) is a global open source program where students can contribute to projects of organisations participating in Google Summer of Code for 10 weeks to gain exposure in the Software Development field and the participant will be paired with a mentor and get to learn various things in the domain of their interest. GSoC also provides a stipend to the participants.</p>
+</div>
+<div class="paragraph">
+<p>To participate in GSoC, it is recommended to contribute to an organisation of interest 2 to 3 months before the GSoC applications start.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener">GSoC</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://www.gsocorganizations.dev" target="_blank" rel="noopener">GSoC Organisations</a></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_google_season_of_docs"><a class="anchor" href="#_google_season_of_docs"></a>Google Season of Docs</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/gsod.png" alt="GSoD Logo" width="600" height="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Google Season of Docs (GSoD) provides support for open source projects to improve their documentation and gives professional technical writers an opportunity to gain experience in open source.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://developers.google.com/season-of-docs/docs/get-started" target="_blank" rel="noopener">GSoD</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://opensource.googleblog.com/2019/03/introducing-season-of-docs.html" target="_blank" rel="noopener">Beginners Guide to GSoD</a></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_outreachy"><a class="anchor" href="#_outreachy"></a>Outreachy</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/outreachy.png" alt="Outreachy Logo" width="600" height="264">
+</div>
+</div>
+<div class="paragraph">
+<p>Outreachy is a three month long paid and remote internship for people who are underrepresented in specific fields. It is conducted twice a year.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<img loading="lazy" src="./static/img/admonition_icons/important.png" alt="Important">
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Students who have participated in <a href="#_google_summer_of_code">Google Summer of Code</a> are not eligible for Outreachy.</p>
+</li>
+<li>
+<p>Students whose university lies in the Northern Hemisphere are eligible to apply only for the first application round and those whose university lies in the Southern Hemisphere are eligible only for the second round. Those whose university lies near the Equator are eligible to apply in both the application rounds.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The application process of Outreachy</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Initial Application Period</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For the initial application one needs to write five essays on the questions asked in the application. These essays are basically to understand whether one belongs to an underrepresented group or not.</p>
+</li>
+<li>
+<p>One is selected for the next step on the basis of these essays.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Contribution Period</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Now the list of projects will be released and participants need to contribute to their chosen projects and contact mentors.</p>
+</li>
+<li>
+<p>They also have to fill the final application.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Intern Selection Period</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Mentor will tell Outreachy organizers which intern they want and a final announcement for selected interns will be made.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="https://www.outreachy.org/apply" target="_blank" rel="noopener">Outreachy</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://hagerdakroury.github.io/post/outreachy-1" target="_blank" rel="noopener">Beginners Guide to Outreachy</a></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_major_league_hacking_fellowship"><a class="anchor" href="#_major_league_hacking_fellowship"></a>Major League Hacking Fellowship</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/mlh.png" alt="MLH-logo" width="600" height="300">
+</div>
+</div>
+<div class="paragraph">
+<p>Major League Hacking (MLH) Fellowship is a 12 week internship program designed to level up Tech Skills. The Program is divided into three tracks</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Open Source</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This track is about contributing to some great open source projects that are used by thousands of companies around the world.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Software Engineering</p>
+<div class="ulist">
+<ul>
+<li>
+<p>This track is about working on real-world Software Engineering problems by collaborating on projects by real companies and Government partners.<br></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Prep Program</p>
+<div class="ulist">
+<ul>
+<li>
+<p>THis track is about building out one&#8217;s portfolio and experimenting with new technologies by collaborating in a short hackathon sprint.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="https://fellowship.mlh.io/programs/software-engineering" target="_blank" rel="noopener">MLH Fellowship</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://dev.to/pawankolhe/applying-to-the-mlh-fellowship-tips-tricks-1jc1" target="_blank" rel="noopener">Beginners Guide to MLH Fellowship</a></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_linux_foundation_mentorship_program"><a class="anchor" href="#_linux_foundation_mentorship_program"></a>Linux Foundation Mentorship Program</h4>
+<div class="imageblock">
+<div class="content">
+<img loading="lazy" src="./static/img/the-linux-foundation.png" alt="Linux-foundation-logo" width="600" height="300">
+</div>
+</div>
+<div class="paragraph">
+<p>The Linux Foundation Mentorship Program gives one an opportunity to learn from open source contributors and contribute to open source projects.</p>
+</div>
+<div class="paragraph">
+<p>Current mentorship programs include</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Linux Kernel</p>
+</li>
+<li>
+<p>LF Networking</p>
+</li>
+<li>
+<p>Hyperledger</p>
+</li>
+<li>
+<p>CNCF</p>
+</li>
+<li>
+<p>OpenHPC</p>
+</li>
+<li>
+<p>Open Mainframe Project</p>
+</li>
+<li>
+<p>GraphQL</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="https://www.linuxfoundation.org/about/diversity-inclusivity/mentorship" target="_blank" rel="noopener">Linux Foundation</a></p>
+</div>
+<div class="paragraph">
+<p><a href="https://docs.linuxfoundation.org/lfx/mentorship" target="_blank" rel="noopener">Beginners Guide to the Linux Foundation Mentorship Program</a></p>
+</div>
+</div>
+<div class="sect3 x-overflow">
+<h4 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Timeline</th>
+<th class="tableblock halign-left valign-top">Links</th>
+<th class="tableblock halign-left valign-top">Eligibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Google Summer of Code (GSoC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Oct-Aug</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener">GSoC</a></p>
+<p class="tableblock">  <a href="https://www.gsocorganizations.dev" target="_blank" rel="noopener">GSoC Organisations</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For Students:</p>
+<p class="tableblock">  Age should be at least 18 years.</p>
+<p class="tableblock">  Should be enrolled in a Post-Academic Program.</p>
+<p class="tableblock">  Student must be eligible to work in the residing country for the duration of the program.</p>
+<p class="tableblock">  Should should not be an Organisation Administrator or Mentor in the program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Google Season Of Docs (GSoD)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Feb-Nov</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://developers.google.com/season-of-docs/docs/get-started" target="_blank" rel="noopener">GSoD</a></p>
+<p class="tableblock">  <a href="https://opensource.googleblog.com/2019/03/introducing-season-of-docs.html" target="_blank" rel="noopener">Beginners Guide to GSoD</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Outreachy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">May-Aug</p>
+<p class="tableblock">  Dec-March</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.outreachy.org/apply" target="_blank" rel="noopener">Outreachy</a></p>
+<p class="tableblock">  <a href="https://hagerdakroury.github.io/post/outreachy-1" target="_blank" rel="noopener">Beginners Guide to Outreachy</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Students who have participated in <a href="#_google_summer_of_code">GSoC</a> are not eligible for Outreachy.</p>
+<p class="tableblock">  Students whose university lies in the Northern Hemisphere are eligible to apply only for the first application round and those whose university lies in the Southern Hemisphere are eligible only for the second round. Those whose university lies near the Equator are eligible to apply in both the application rounds.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLH Fellowship</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spring batch: Jan-April</p>
+<p class="tableblock">  Summer batch: May-Aug</p>
+<p class="tableblock">  Fall batch: Sept-Dec</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://fellowship.mlh.io/programs/software-engineering" target="_blank" rel="noopener">MLH Fellowship</a></p>
+<p class="tableblock">  <a href="https://dev.to/pawankolhe/applying-to-the-mlh-fellowship-tips-tricks-1jc1" target="_blank" rel="noopener">Beginners guide to MLH Fellowship</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Age should be above 18 yrs.</p>
+<p class="tableblock">  Student should be able to spend the hours required by the program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Linux Foundation Mentorship Program</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spring term: March-May</p>
+<p class="tableblock">  Summer term: June-Aug</p>
+<p class="tableblock">  Fall term: Sept-Nov</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.linuxfoundation.org/about/diversity-inclusivity/mentorship" target="_blank" rel="noopener">Linux Foundation</a></p>
+<p class="tableblock">  <a href="https://docs.linuxfoundation.org/lfx/mentorship" target="_blank" rel="noopener">Beginners Guide to the Linux Foundation Mentorship Program</a></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_resources"><a class="anchor" href="#_resources"></a>Resources</h3>
+<div class="sect3">
+<h4 id="_sessions_by_the_author"><a class="anchor" href="#_sessions_by_the_author"></a>Sessions by the Author</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://talks.harshkapadia.me/git_basics" target="_blank" rel="noopener">Git Basics - The basics of Git and GitHub!</a></p>
+</li>
+<li>
+<p><a href="https://talks.harshkapadia.me/git_internals" target="_blank" rel="noopener">Git Internals - How Does Git Work!?</a></p>
+</li>
+<li>
+<p><a href="https://talks.harshkapadia.me/otc_open_source_hacktoberfest_2020" target="_blank" rel="noopener">Hacktoberfest, Open Source and Pull Requests</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_getting_started_with_git_and_github"><a class="anchor" href="#_getting_started_with_git_and_github"></a>Getting Started with Git and GitHub</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.youtube.com/watch?v=SWYqp7iY_Tc" target="_blank" rel="noopener">Crash course by Brad Traversy</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_contribution_help"><a class="anchor" href="#_contribution_help"></a>Contribution Help</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/firstcontributions/first-contributions" target="_blank" rel="noopener">Learn how to make a Pull Request (PR)</a></p>
+</li>
+</ul>
+</div>
+<div class="sect4">
+<h5 id="_github_issues"><a class="anchor" href="#_github_issues"></a>GitHub Issues</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>Search for <code>good-first-issue</code> and <code>first-timers-only</code> issues on GitHub in the language/library/framework of choice.</p>
+</li>
+<li>
+<p><a href="https://github.com/search?q=label%3Afirst-timers-only+is%3Aopen&amp;type=Issues" target="_blank" rel="noopener">'first-timers-only' issues on GitHub</a></p>
+</li>
+<li>
+<p><a href="https://github.com/search?q=label%3Agood-first-issue+is%3Aopen&amp;type=Issues" target="_blank" rel="noopener">'good-first-issue' issues on GitHub</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_visualization"><a class="anchor" href="#_visualization"></a>Visualization</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://git-graph.harshkapadia.me" target="_blank" rel="noopener">Git Graph: Visualize Commit, Tree and Blob objects</a></p>
+</li>
+<li>
+<p><a href="http://git-school.github.io/visualizing-git" target="_blank" rel="noopener">Visualize a commit graph</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_documentation"><a class="anchor" href="#_documentation"></a>Documentation</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.atlassian.com/git" target="_blank" rel="noopener">Git Docs by Atlassian</a></p>
+</li>
+<li>
+<p><a href="https://www.git-scm.com/docs" target="_blank" rel="noopener">Official Git documentation</a></p>
+</li>
+<li>
+<p><a href="https://www.git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git (v2)</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_browser_extensions_for_github"><a class="anchor" href="#_browser_extensions_for_github"></a>Browser Extensions for GitHub</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/sindresorhus/refined-github#install" target="_blank" rel="noopener">Refined GitHub</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Simplifies the GitHub interface and adds useful features.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://gitzip.org/#extension" target="_blank" rel="noopener">GitZip for GitHub</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Only download required directories/files from GitHub repos.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><a href="https://www.octotree.io/download" target="_blank" rel="noopener">Octotree</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Add a navigation pane to the left of a GitHub repo to navigate it easily.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_articles"><a class="anchor" href="#_articles"></a>Articles</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://dev.to/lydiahallie/cs-visualized-useful-git-commands-37p1" target="_blank" rel="noopener">CS Visualized: Useful Git Commands</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_advanced"><a class="anchor" href="#_advanced"></a>Advanced</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://git.harshkapadia.me" target="_blank" rel="noopener">Git Internals</a> by the author.</p>
+</li>
+<li>
+<p><a href="https://talks.harshkapadia.me/git_internals" target="_blank" rel="noopener">Git Internals - How Does Git Work!?</a> (By the autor.)</p>
+</li>
+</ul>
+</div>
+<hr>
+<hr>
+<div class="quoteblock">
+<blockquote>
+Kindness always wins.
+</blockquote>
+<div class="attribution">
+&#8212; Selena Gomez
+</div>
+</div>
+<div class="quoteblock">
+<blockquote>
+We rise by lifting others.
+</blockquote>
+<div class="attribution">
+&#8212; Robert Ingersoll
+</div>
+</div>
+<div class="quoteblock">
+<blockquote>
+Alone we can do so little; Together we can do so much.
+</blockquote>
+<div class="attribution">
+&#8212; Helen Keller
+</div>
+</div>
+<hr>
+	<div class="pwa-install-div hidden">
+		<div id="pwa-install-text">Ready for offline use!</div>
+		<button id="pwa-install-btn">Install</button>
+		<button id="pwa-install-dismiss" aria-label="Dismiss PWA install prompt">
+			<img loading="lazy" src="static/img/clear_cross.svg" alt="X">
+		</button>
+	</div>
+
+	<button class="btn hidden back-to-top-btn" aria-label="Scroll to top"><img loading="lazy" src="static/img/up-arrow.svg" alt="Top"></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="./static/highlight/highlight.min.js"></script>
+<script>
+if (!hljs.initHighlighting.called) {
+  hljs.initHighlighting.called = true
+  ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+}
+</script>
+<div id="footer">
+	<a href="/static/html/privacy_policy.html">Privacy policy</a>&nbsp;| Created
+	using&nbsp;
+	<a
+		href="https://harshkapadia2.github.io/asciidoctor-jet"
+		target="_blank"
+		rel="noreferrer"
+		><i>Asciidoctor Jet</i></a
+	>.
+</div>
+</body>
+</html>
